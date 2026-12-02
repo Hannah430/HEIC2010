@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_heic2010_score",
+  "source_file": "HEIC_2010_code.sas",
+  "source_blob_sha": "5815e29ea994123c7ceb2d74bc69c97f693433d4",
+  "source_commit": "3ed73e0b4716ca98bf496115e35e33a4f776102e",
+  "notes": "Both DATA steps of the HEI-C 2010 score code, unchanged. autoexec.sas builds a 12-row stand-in for the CARTaGENE table the script reads (WORK.NOMISSING)."
+}
