@@ -1,0 +1,1329 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-in for the CARTaGENE table the script reads: 12 made-up respondents */
+5          data nomissing;
+6            do _i = 1 to 12;
+7              gender = 1 + mod(_i,2);
+8              p_age = 30 + _i*4;
+9              NUT_10 = mod(_i*3+1,11);
+10             NUT_102 = mod(_i*3+2,11);
+11             NUT_102A = mod(_i*3+3,4);
+12             NUT_103 = mod(_i*3+4,11);
+13             NUT_103A = mod(_i*3+5,4);
+14             NUT_105 = mod(_i*3+6,11);
+15             NUT_105A = mod(_i*3+7,4);
+16             NUT_106 = mod(_i*3+8,11);
+17             NUT_108 = mod(_i*3+9,11);
+18             NUT_108A = mod(_i*3+10,4);
+19             NUT_109 = mod(_i*3+11,11);
+20             NUT_109A = mod(_i*3+12,4);
+21             NUT_10A = mod(_i*3+13,4);
+22             NUT_10B = mod(_i*3+14,4);
+23             NUT_110A = mod(_i*3+15,4);
+24             NUT_110B = mod(_i*3+16,4);
+25             NUT_110C = mod(_i*3+17,4);
+26             NUT_110D = mod(_i*3+18,4);
+27             NUT_119 = mod(_i*3+19,11);
+28             NUT_119A = mod(_i*3+20,4);
+29             NUT_11A = mod(_i*3+21,4);
+30             NUT_11B = mod(_i*3+22,4);
+31             NUT_11C = mod(_i*3+23,4);
+32             NUT_12 = mod(_i*3+24,11);
+33             NUT_120 = mod(_i*3+25,11);
+34             NUT_120A = mod(_i*3+26,4);
+35             NUT_121 = mod(_i*3+27,11);
+36             NUT_121A = mod(_i*3+28,4);
+37             NUT_126 = mod(_i*3+29,11);
+38             NUT_126A = mod(_i*3+30,4);
+39             NUT_127 = mod(_i*3+31,11);
+40             NUT_127A = mod(_i*3+32,4);
+41             NUT_127B = mod(_i*3+33,4);
+42             NUT_128 = mod(_i*3+34,11);
+43             NUT_128A = mod(_i*3+35,4);
+44             NUT_129 = mod(_i*3+36,11);
+45             NUT_129A = mod(_i*3+37,4);
+46             NUT_12A = mod(_i*3+38,4);
+47             NUT_130 = mod(_i*3+39,11);
+48             NUT_130A = mod(_i*3+40,4);
+49             NUT_131 = mod(_i*3+41,11);
+50             NUT_131A = mod(_i*3+42,4);
+51             NUT_132 = mod(_i*3+43,11);
+52             NUT_132A = mod(_i*3+44,4);
+53             NUT_133 = mod(_i*3+45,11);
+54             NUT_133A = mod(_i*3+46,4);
+55             NUT_134 = mod(_i*3+47,11);
+56             NUT_134A = mod(_i*3+48,4);
+57             NUT_135 = mod(_i*3+49,11);
+58             NUT_135A = mod(_i*3+50,4);
+59             NUT_137 = mod(_i*3+51,11);
+60             NUT_138 = mod(_i*3+52,11);
+61             NUT_138A = mod(_i*3+53,4);
+62             NUT_139 = mod(_i*3+54,11);
+63             NUT_139B = mod(_i*3+55,4);
+64             NUT_140 = mod(_i*3+56,11);
+65             NUT_141A = mod(_i*3+57,4);
+66             NUT_141B = mod(_i*3+58,4);
+67             NUT_142A = mod(_i*3+59,4);
+68             NUT_142B = mod(_i*3+60,4);
+69             NUT_142D = mod(_i*3+61,4);
+70             NUT_142E = mod(_i*3+62,4);
+71             NUT_143 = mod(_i*3+63,11);
+72             NUT_143A = mod(_i*3+64,4);
+73             NUT_144A = mod(_i*3+65,4);
+74             NUT_145A = mod(_i*3+66,4);
+75             NUT_147A = mod(_i*3+67,4);
+76             NUT_148A = mod(_i*3+68,4);
+77             NUT_17A = mod(_i*3+69,4);
+78             NUT_17B = mod(_i*3+70,4);
+79             NUT_17D = mod(_i*3+71,4);
+80             NUT_34 = mod(_i*3+72,11);
+81             NUT_34A = mod(_i*3+73,4);
+82             NUT_35 = mod(_i*3+74,11);
+83             NUT_35A = mod(_i*3+75,4);
+84             NUT_35B = mod(_i*3+76,4);
+85             NUT_39 = mod(_i*3+77,11);
+86             NUT_39A = mod(_i*3+78,4);
+87             NUT_40 = mod(_i*3+79,11);
+88             NUT_40A = mod(_i*3+80,4);
+89             NUT_42 = mod(_i*3+81,11);
+90             NUT_42A = mod(_i*3+82,4);
+91             NUT_44 = mod(_i*3+83,11);
+92             NUT_44A = mod(_i*3+84,4);
+93             NUT_45 = mod(_i*3+85,11);
+94             NUT_45A = mod(_i*3+86,4);
+95             NUT_5 = mod(_i*3+87,11);
+96             NUT_51 = mod(_i*3+88,11);
+97             NUT_51A = mod(_i*3+89,4);
+98             NUT_53 = mod(_i*3+90,11);
+99             NUT_53A = mod(_i*3+91,4);
+100            NUT_53B = mod(_i*3+92,4);
+101            NUT_58 = mod(_i*3+93,11);
+102            NUT_58B = mod(_i*3+94,4);
+103            NUT_58C = mod(_i*3+95,4);
+104            NUT_58D = mod(_i*3+96,4);
+105            NUT_58E = mod(_i*3+97,4);
+106            NUT_58F = mod(_i*3+98,4);
+107            NUT_5A = mod(_i*3+99,4);
+108            NUT_5B = mod(_i*3+100,4);
+109            NUT_64 = mod(_i*3+101,11);
+110            NUT_64A = mod(_i*3+102,4);
+111            NUT_65 = mod(_i*3+103,11);
+112            NUT_65A = mod(_i*3+104,4);
+113            NUT_67 = mod(_i*3+105,11);
+114            NUT_67B = mod(_i*3+106,4);
+115            NUT_68 = mod(_i*3+107,11);
+116            NUT_68B = mod(_i*3+108,4);
+117            NUT_68C = mod(_i*3+109,4);
+118            NUT_68D = mod(_i*3+110,4);
+119            NUT_68E = mod(_i*3+111,4);
+120            NUT_68F = mod(_i*3+112,4);
+121            NUT_7 = mod(_i*3+113,11);
+122            NUT_72 = mod(_i*3+114,11);
+123            NUT_72D = mod(_i*3+115,4);
+124            NUT_73 = mod(_i*3+116,11);
+125            NUT_73C = mod(_i*3+117,4);
+126            NUT_73D = mod(_i*3+118,4);
+127            NUT_73E = mod(_i*3+119,4);
+128            NUT_73F = mod(_i*3+120,4);
+129            NUT_73G = mod(_i*3+121,4);
+130            NUT_74 = mod(_i*3+122,11);
+131            NUT_74E = mod(_i*3+123,4);
+132            NUT_74F = mod(_i*3+124,4);
+133            NUT_74G = mod(_i*3+125,4);
+134            NUT_75 = mod(_i*3+126,11);
+135            NUT_75C = mod(_i*3+127,4);
+136            NUT_75D = mod(_i*3+128,4);
+137            NUT_75E = mod(_i*3+129,4);
+138            NUT_75F = mod(_i*3+130,4);
+139            NUT_75G = mod(_i*3+131,4);
+140            NUT_76 = mod(_i*3+132,11);
+141            NUT_76A = mod(_i*3+133,4);
+142            NUT_77 = mod(_i*3+134,11);
+143            NUT_77A = mod(_i*3+135,4);
+144            NUT_7A = mod(_i*3+136,4);
+145            NUT_7B = mod(_i*3+137,4);
+146            NUT_8 = mod(_i*3+138,11);
+147            NUT_82 = mod(_i*3+139,11);
+148            NUT_82A = mod(_i*3+140,4);
+149            NUT_8A = mod(_i*3+141,4);
+150            CSSE_TOTAL_VEGFRUIT = 3 + mod(_i,5);
+151            CSSE_WHOLE_FRUIT = 0.5 * mod(_i,6);
+152            CSSE_WGRAIN = 0.7 * mod(_i,5);
+153            CSSE_TOTAL_GRAIN = 3 + mod(_i,4);
+154            CSSE_MILK_ALT = mod(_i,4);
+155            CSSE_MEAT_ALT = 0.5 * mod(_i,7);
+156            ALCOHOL_G_CCHS = 5 * mod(_i,6);
+157            ENERGY_KCAL_CCHS = 1500 + 90*_i;
+158            SODIUM_MG_CCHS = 1200 + 250*_i;
+159            TOTAL_MONOUNSATURATED_FATTY_ACI = 15 + _i;
+160            TOTAL_POLYUNSATURATED_FATTY_ACI = 8 + mod(_i,5);
+161            TOTAL_SATURATED_FATTY_ACIDS_G_C = 12 + mod(_i,7);
+162            output;
+163          end;
+164          drop _i;
+165        run;
+NOTE: DATA WORK.NOMISSING
+
+
+NOTE: The data set WORK.NOMISSING has 12 observations and 155 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+166        /********************************************************
+167        *    HEIC-2010 calculation for CARTaGENE's              *
+168        *      Diet History Questionnaire Data                  *
+169        *    Author: Hannah Yang Han                            *
+170        *    Email: yang.han3@mail.mcgill.ca                    *
+171        *    Please feel to modify it and share with me         *
+172        *      if you feel the code can be improved,            *
+173        *      i'd really appreciate that!!                     *
+174        *********************************************************/
+175
+176        data HEI_category;set nomissing;
+177
+178        /*HEI-C 2010 Food Group*/
+179
+180        tfrtvgtbls_serv=CSSE_TOTAL_VEGFRUIT;
+181        /*greens and beans*/
+182        /*greens and beans groups correspond to dark green vegetables in CFG 2007*/
+183        /*greens and beans inlcude: cooked greens, raw greens, string beans, peas,
+184        broccoli, brussels sprout, asparagus, peppers,dark green lettuce*/
+185
+186        /*cooked greens*/
+187        if NUT_34=0 or NUT_34=. or NUT_34=999 then ckdgrens_f= 0;
+188        if NUT_34=1 or NUT_34=2 then ckdgrens_f=0.02;  /*less than once per month*/
+189        if NUT_34=3 or NUT_34=4 then ckdgrens_f=0.08; /*1-2 times per month*/
+190        if NUT_34=5 or NUT_34=6 then ckdgrens_f=0.17; /*1-2 times per week"*/
+191        if NUT_34=7 then ckdgrens_f=0.50; /*3-4 times per week"*/
+192        if NUT_34=8 or NUT_34=9 then ckdgrens_f=0.9; /*almost daily or daily*/
+193        if NUT_34=10 then ckdgrens_f=2.2; /*2 or more times per day*/
+194        if NUT_34A=0 or NUT_34A=. or NUT_34A=999 then ckdgrens_servpt=0;
+195        if NUT_34A=1 then ckdgrens_servpt=0.5;
+196        if NUT_34A=2 then ckdgrens_servpt=1;
+197        if NUT_34A=3 then ckdgrens_servpt=1.5;
+198        ckdgrens_serv = ckdgrens_f * ckdgrens_servpt;
+199
+200        /*raw greens*/
+201        if NUT_35=0 or NUT_35=. or NUT_35=999 then rwgrens_f= 0;
+202        if NUT_35=1 or NUT_35=2 then rwgrens_f=0.02;  /*less than once per month*/
+203        if NUT_35=3 or NUT_35=4 then rwgrens_f=0.08; /*1-2 times per month*/
+204        if NUT_35=5 or NUT_35=6 then rwgrens_f=0.17; /*1-2 times per week"*/
+205        if NUT_35=7 then rwgrens_f=0.50; /*3-4 times per week"*/
+206        if NUT_35=8 or NUT_35=9 then rwgrens_f=0.9; /*almost daily or daily*/
+207        if NUT_35=10 then rwgrens_f=2.2; /*2 or more times per day*/
+208        if NUT_35A=. or NUT_35A=999 then rwgrens_servpt=0;
+209        if NUT_35A=1 then rwgrens_servpt=0.5;
+210        if NUT_35A=2 then rwgrens_servpt=1;
+211        if NUT_35A=3 then rwgrens_servpt=1.5;
+212        rwgrens_serv = rwgrens_f * rwgrens_servpt;
+213
+214        /*string beans*/
+215        if NUT_39=0 or NUT_39=. or NUT_39=999 then stngbns_f= 0;
+216        if NUT_39=1 or NUT_39=2 then stngbns_f=0.02;  /*less than once per month*/
+217        if NUT_39=3 or NUT_39=4 then stngbns_f=0.08; /*1-2 times per month*/
+218        if NUT_39=5 or NUT_39=6 then stngbns_f=0.17; /*1-2 times per week"*/
+219        if NUT_39=7 then stngbns_f=0.50; /*3-4 times per week"*/
+220        if NUT_39=8 or NUT_39=9 then stngbns_f=0.9; /*almost daily or daily*/
+221        if NUT_39=10 then stngbns_f=2.2; /*2 or more times per day*/
+222        if NUT_39A=0 or NUT_39A=. or NUT_39A=999 then stngbns_servpt=0;
+223        if NUT_39A=1 then stngbns_servpt=0.5;
+224        if NUT_39A=2 then stngbns_servpt=1;
+225        if NUT_39A=3 then stngbns_servpt=1.5;
+226        stngbns_serv = stngbns_f * stngbns_servpt;
+227
+228        /*peas*/
+229        if NUT_40=0 or NUT_40=. or NUT_40=999 then ps_f= 0;
+230        if NUT_40=1 or NUT_40=2 then ps_f=0.02;  /*less than once per month*/
+231        if NUT_40=3 or NUT_40=4 then ps_f=0.08; /*1-2 times per month*/
+232        if NUT_40=5 or NUT_40=6 then ps_f=0.17; /*1-2 times per week"*/
+233        if NUT_40=7 then ps_f=0.50; /*3-4 times per week"*/
+234        if NUT_40=8 or NUT_40=9 then ps_f=0.9; /*almost daily or daily*/
+235        if NUT_40=10 then ps_f=2.2; /*2 or more times per day*/
+236        if NUT_40A=0 or NUT_40A=. or NUT_40A=999 then ps_servpt=0;
+237        if NUT_40A=1 then ps_servpt=0.5;
+238        if NUT_40A=2 then ps_servpt=1;
+239        if NUT_40A=3 then ps_servpt=1.5;
+240        ps_serv = ps_f * ps_servpt;
+241
+242        /*broccoli*/
+243        if NUT_42=0 or NUT_42=. or NUT_42=999 or NUT_42=99 then brccl_f= 0;
+244        if NUT_42=1 or NUT_42=2 then brccl_f=0.02;  /*less than once per month*/
+245        if NUT_42=3 or NUT_42=4 then brccl_f=0.08; /*1-2 times per month*/
+246        if NUT_42=5 or NUT_42=6 then brccl_f=0.17; /*1-2 times per week"*/
+247        if NUT_42=7 then brccl_f=0.50; /*3-4 times per week"*/
+248        if NUT_42=8 or NUT_42=9 then brccl_f=0.9; /*almost daily or daily*/
+249        if NUT_42=10 then brccl_f=2.2; /*2 or more times per day*/
+250        if NUT_42A=0 or NUT_42A=. or NUT_42A=999 OR NUT_42A=99 then brccl_servpt=0;
+251        if NUT_42A=1 then brccl_servpt=0.5;
+252        if NUT_42A=2 then brccl_servpt=1;
+253        if NUT_42A=3 then brccl_servpt=1.5;
+254        brccl_serv = brccl_f * brccl_servpt;
+255
+256        /*brussel sprout*/
+257        if NUT_44=0 or NUT_44=. or NUT_44=999 then brsslsprt_f= 0;
+258        if NUT_44=1 or NUT_44=2 then brsslsprt_f=0.02;  /*less than once per month*/
+259        if NUT_44=3 or NUT_44=4 then brsslsprt_f=0.08; /*1-2 times per month*/
+260        if NUT_44=5 or NUT_44=6 then brsslsprt_f=0.17; /*1-2 times per week"*/
+261        if NUT_44=7 then brsslsprt_f=0.50; /*3-4 times per week"*/
+262        if NUT_44=8 or NUT_44=9 then brsslsprt_f=0.9; /*almost daily or daily*/
+263        if NUT_44=10 then brsslsprt_f=2.2; /*2 or more times per day*/
+264        if NUT_44A=0 or NUT_44A=. or NUT_44A=999 then brsslsprt_servpt=0;
+265        if NUT_44A=1 then brsslsprt_servpt=0.5;
+266        if NUT_44A=2 then brsslsprt_servpt=1;
+267        if NUT_44A=3 then brsslsprt_servpt=1.5;
+268        brsslsprt_serv = brsslsprt_f * brsslsprt_servpt;
+269
+270        /*asparagus*/
+271        if NUT_45=0 or NUT_45=. or NUT_45=999 then sprgs_f= 0;
+272        if NUT_45=1 or NUT_45=2 then sprgs_f=0.02;  /*less than once per month*/
+273        if NUT_45=3 or NUT_45=4 then sprgs_f=0.08; /*1-2 times per month*/
+274        if NUT_45=5 or NUT_45=6 then sprgs_f=0.17; /*1-2 times per week"*/
+275        if NUT_45=7 then sprgs_f=0.50; /*3-4 times per week"*/
+276        if NUT_45=8 or NUT_45=9 then sprgs_f=0.9; /*almost daily or daily*/
+277        if NUT_45=10 then sprgs_f=2.2; /*2 or more times per day*/
+278        if NUT_45A=0 or NUT_45A=. or NUT_45A=999 then sprgs_servpt=0;
+279        if NUT_45A=1 then sprgs_servpt=0.5;
+280        if NUT_45A=2 then sprgs_servpt=1;
+281        if NUT_45A=3 then sprgs_servpt=1.5;
+282        sprgs_serv = sprgs_f * sprgs_servpt;
+283
+284        /*peppers*/
+285        if NUT_51=0 or NUT_51=. or NUT_51=999 then ppprs_f= 0;
+286        if NUT_51=1 or NUT_51=2 then ppprs_f=0.02;  /*less than once per month*/
+287        if NUT_51=3 or NUT_51=4 then ppprs_f=0.08; /*1-2 times per month*/
+288        if NUT_51=5 or NUT_51=6 then ppprs_f=0.17; /*1-2 times per week"*/
+289        if NUT_51=7 then ppprs_f=0.50; /*3-4 times per week"*/
+290        if NUT_51=8 or NUT_51=9 then ppprs_f=0.9; /*almost daily or daily*/
+291        if NUT_51=10 then ppprs_f=2.2; /*2 or more times per day*/
+292        if NUT_51A=0 or NUT_51A=. or NUT_51A=999 then ppprs_servpt=0;
+293        if NUT_51A=1 then ppprs_servpt=0.5;
+294        if NUT_51A=2 then ppprs_servpt=1;
+295        if NUT_51A=3 then ppprs_servpt=1.5;
+296        ppprs_serv = ppprs_f * ppprs_servpt;
+297
+298        /*dark green lettuce*/
+299        if NUT_53=0 or NUT_53=. or NUT_53=999 then lttc_f= 0;
+300        if NUT_53=1 or NUT_53=2 then lttc_f=0.02;  /*less than once per month*/
+301        if NUT_53=3 or NUT_53=4 then lttc_f=0.08; /*1-2 times per month*/
+302        if NUT_53=5 or NUT_53=6 then lttc_f=0.17; /*1-2 times per week"*/
+303        if NUT_53=7 then lttc_f=0.50; /*3-4 times per week"*/
+304        if NUT_53=8 or NUT_53=9 then lttc_f=0.9; /*almost daily or daily*/
+305        if NUT_53=10 then lttc_f=2.2; /*2 or more times per day*/
+306        if NUT_53A=0 or NUT_53A=. or NUT_53A=999 then lttc_servpt=0;
+307        if NUT_53A=1 then lttc_servpt=0.5;
+308        if NUT_53A=2 then lttc_servpt=1;
+309        if NUT_53A=3 then lttc_servpt=1.5;
+310        lttc_serv = lttc_f * lttc_servpt;
+311        if NUT_53B=0 or NUT_53B=. or NUT_53B=999 or NUT_35B=99 then drkgrnlttc_serv=0;
+312        if NUT_53B=1 then drkgrnlttc_serv= lttc_serv *0.25;
+313        if NUT_53B=2 then drkgrnlttc_serv= lttc_serv *0.5;
+314        if NUT_53B=3 then drkgrnlttc_serv= lttc_serv *0.75;
+315        if NUT_53B=4 then drkgrnlttc_serv= lttc_serv *1;
+316
+317        tgrensbns_serv = ckdgrens_serv + rwgrens_serv + stngbns_serv + ps_serv + brccl_serv + brsslsprt_serv + sprgs_serv + ppprs_serv + drkgrnlttc_serv;
+318
+319        /*whole fruit*/
+320        twfrt_serv = CSSE_WHOLE_FRUIT;
+321
+322        /*whole grain*/
+323        twlgrn_serv = CSSE_WGRAIN;
+324
+325        /*dairy*/
+326        tdry_serv = CSSE_MILK_ALT;
+327
+328        /*seafood and plant protein*/
+329
+330        /*legume*/
+331        /*legume include beans, dried beans, other beans, peanut butter, soy burger, tofu */
+332        /*peanut is included in nut and seed since this DFQ does not discriminate peanut from other nuts*/
+333
+334        if NUT_64=0 or NUT_64=. or NUT_64=999 then bkdbns_f= 0;
+335        if NUT_64=1 or NUT_64=2 then bkdbns_f=0.02;  /*less than once per month*/
+336        if NUT_64=3 or NUT_64=4 then bkdbns_f=0.08; /*1-2 times per month*/
+337        if NUT_64=5 or NUT_64=6 then bkdbns_f=0.17; /*1-2 times per week"*/
+338        if NUT_64=7 then bkdbns_f=0.50; /*3-4 times per week"*/
+339        if NUT_64=8 or NUT_64=9 then bkdbns_f=0.9; /*almost daily or daily*/
+340        if NUT_64=10 then bkdbns_f=2.2; /*2 or more times per day*/
+341        if NUT_64A=0 or NUT_64A=. or NUT_64A=999 then bkdbns_servpt=0;
+342        if NUT_64A=1 then bkdbns_servpt=0.5;
+343        if NUT_64A=2 then bkdbns_servpt=1;
+344        if NUT_64A=3 then bkdbns_servpt=1.5;
+345        bkdbns_serv = bkdbns_f * bkdbns_servpt;
+346
+347        if NUT_65=0 or NUT_65=. or NUT_65=999 then othbns_f= 0;
+348        if NUT_65=1 or NUT_65=2 then othbns_f=0.02;  /*less than once per month*/
+349        if NUT_65=3 or NUT_65=4 then othbns_f=0.08; /*1-2 times per month*/
+350        if NUT_65=5 or NUT_65=6 then othbns_f=0.17; /*1-2 times per week"*/
+351        if NUT_65=7 then othbns_f=0.50; /*3-4 times per week"*/
+352        if NUT_65=8 or NUT_65=9 then othbns_f=0.9; /*almost daily or daily*/
+353        if NUT_65=10 then othbns_f=2.2; /*2 or more times per day*/
+354        if NUT_65A=0 or NUT_65A=. or NUT_65A=999 then othbns_servpt=0;
+355        if NUT_65A=1 then othbns_servpt=0.5;
+356        if NUT_65A=2 then othbns_servpt=1;
+357        if NUT_65A=3 then othbns_servpt=1.5;
+358        othbns_serv = othbns_f * othbns_servpt;
+359
+360        soup = NUT_110A + NUT_110B;
+361        if soup=. then sps_f=0;
+362        if soup=0 then sps_f=0;
+363        if soup=999 then sps_f=0;
+364        if soup=1998 then sps_f=0;
+365        if soup=1000 then sps_f=0.02; /*less than once per month*/
+366        if soup=1003 then sps_f=0.05; /*1-2 time per month*/
+367        if soup=1004 then sps_f=0.07; /*half time per week*/
+368        if soup=1005 then sps_f=0.14; /*once per week*/
+369        if soup=1 or soup=2 or soup=3 or soup=4 or soup = 5 then sps_f=0.02;
+370        if soup=6 or soup=7 or soup=8 then sps_f=0.08;
+371        if soup=9 or soup=10 or soup=11 or soup=12 then sps_f=0.17;
+372        if soup=13 or soup=14 or soup=15 then sps_f=0.5;
+373        if soup=16 or soup=17 or soup=18 then sps_f=0.9;
+374        if soup=19 or soup=20 then sps_f=2.2;
+375        if NUT_110C=0 or NUT_110C=. or NUT_110C=999 then sps_servpt=0;
+376        if NUT_110C=1 then sps_servpt=0.5;
+377        if NUT_110C=2 then sps_servpt=1;
+378        if NUT_110C=3 then sps_servpt=1.5;
+379        sps_serv = sps_f * sps_servpt;
+380        if NUT_110D=0 or NUT_110D=. or NUT_110D=999 then lntlsps_serv=0;
+381        if NUT_110D=1 then lntlsps_serv = sps_serv * 0.25;
+382        if NUT_110D=2 then lntlsps_serv = sps_serv * 0.5;
+383        if NUT_110D=3 then lntlsps_serv = sps_serv * 0.75;
+384        if NUT_110D=4 then lntlsps_serv = sps_serv;
+385
+386        if NUT_77=0 or NUT_77=. or NUT_77=999 then pntbttr_f= 0;
+387        if NUT_77=1 or NUT_77=2 then pntbttr_f=0.02;  /*less than once per month*/
+388        if NUT_77=3 or NUT_77=4 then pntbttr_f=0.08; /*1-2 times per month*/
+389        if NUT_77=5 or NUT_77=6 then pntbttr_f=0.17; /*1-2 times per week"*/
+390        if NUT_77=7 then pntbttr_f=0.50; /*3-4 times per week"*/
+391        if NUT_77=8 or NUT_77=9 then pntbttr_f=0.9; /*almost daily or daily*/
+392        if NUT_77=10 then pntbttr_f=2.2; /*2 or more times per day*/
+393        if NUT_77A=0 or NUT_77A=. or NUT_77A=999 then pntbttr_servpt=0;
+394        if NUT_77A=1 then pntbttr_servpt=0.5;
+395        if NUT_77A=2 then pntbttr_servpt=1;
+396        if NUT_77A=3 then pntbttr_servpt=1.5;
+397        pntbttr_serv = pntbttr_f * pntbttr_servpt;
+398
+399        if NUT_108=0 or NUT_108=. or NUT_108=999 then tf_f= 0;
+400        if NUT_108=1 or NUT_108=2 then tf_f=0.02;  /*less than once per month*/
+401        if NUT_108=3 or NUT_108=4 then tf_f=0.08; /*1-2 times per month*/
+402        if NUT_108=5 or NUT_108=6 then tf_f=0.17; /*1-2 times per week"*/
+403        if NUT_108=7 then tf_f=0.50; /*3-4 times per week"*/
+404        if NUT_108=8 or NUT_108=9 then tf_f=0.9; /*almost daily or daily*/
+405        if NUT_108=10 then tf_f=2.2; /*2 or more times per day*/
+406        if NUT_108A=0 or NUT_108A=. or NUT_108A=999 then tf_servpt= 0;
+407        if NUT_108A=1 then tf_servpt=0.5;
+408        if NUT_108A=2 then tf_servpt=1;
+409        if NUT_108A=3 then tf_servpt=1.5;
+410        tf_serv = tf_f * tf_servpt;
+411
+412        if NUT_109=0 or NUT_109=. or NUT_109=999 then smtsbst_f= 0;
+413        if NUT_109=1 or NUT_109=2 then smtsbst_f=0.02;  /*less than once per month*/
+414        if NUT_109=3 or NUT_109=4 then smtsbst_f=0.08; /*1-2 times per month*/
+415        if NUT_109=5 or NUT_109=6 then smtsbst_f=0.17; /*1-2 times per week"*/
+416        if NUT_109=7 then smtsbst_f=0.50; /*3-4 times per week"*/
+417        if NUT_109=8 or NUT_109=9 then smtsbst_f=0.9; /*almost daily or daily*/
+418        if NUT_109=10 then smtsbst_f=2.2; /*2 or more times per day*/
+419        if NUT_109A=0 or NUT_109A=. or NUT_109A=999 then smtsbst_servpt= 0;
+420        if NUT_109A=1 then smtsbst_servpt=0.5;
+421        if NUT_109A=2 then smtsbst_servpt=1;
+422        if NUT_109A=3 then smtsbst_servpt=1.5;
+423        smtsbst_serv = smtsbst_f * smtsbst_servpt;
+424
+425        lgm_serv=  bkdbns_serv + othbns_serv + lntlsps_serv + pntbttr_serv + tf_serv + smtsbst_serv;
+426
+427        /*fish*/
+428        if NUT_82=0 or NUT_82=. or NUT_82=999 then cnndtn_f= 0;
+429        if NUT_82=1 or NUT_82=2 then cnndtn_f=0.02;  /*less than once per month*/
+430        if NUT_82=3 or NUT_82=4 then cnndtn_f=0.08; /*1-2 times per month*/
+431        if NUT_82=5 or NUT_82=6 then cnndtn_f=0.17; /*1-2 times per week"*/
+432        if NUT_82=7 then cnndtn_f=0.50; /*3-4 times per week"*/
+433        if NUT_82=8 or NUT_82=9 then cnndtn_f=0.9; /*almost daily or daily*/
+434        if NUT_82=10 then cnndtn_f=2.2; /*2 or more times per day*/
+435        if NUT_82A=0 or NUT_82A=. or NUT_82A=999 then cnndtn_servpt=0;
+436        if NUT_82A=1 then cnndtn_servpt=0.5;
+437        if NUT_82A=2 then cnndtn_servpt=1;
+438        if NUT_82A=3 then cnndtn_servpt=1.5;
+439        cnndtn_serv = cnndtn_f * cnndtn_servpt;
+440
+441        if NUT_102=0 or NUT_102=. or NUT_102=999 then sllfs_f= 0;
+442        if NUT_102=1 or NUT_102=2 then sllfs_f=0.02;  /*less than once per month*/
+443        if NUT_102=3 or NUT_102=4 then sllfs_f=0.08; /*1-2 times per month*/
+444        if NUT_102=5 or NUT_102=6 then sllfs_f=0.17; /*1-2 times per week"*/
+445        if NUT_102=7 then sllfs_f=0.50; /*3-4 times per week"*/
+446        if NUT_102=8 or NUT_102=9 then sllfs_f=0.9; /*almost daily or daily*/
+447        if NUT_102=10 then sllfs_f=2.2; /*2 or more times per day*/
+448        if NUT_102A=0 or NUT_102A=. or NUT_102A=999 then sllfs_servpt= 0;
+449        if NUT_102A=1 then sllfs_servpt=0.5;
+450        if NUT_102A=2 then sllfs_servpt=1;
+451        if NUT_102A=3 then sllfs_servpt=1.5;
+452        sllfs_serv = sllfs_f * sllfs_servpt;
+453
+454        if NUT_103=0 or NUT_103=. or NUT_103=999 then drklfs_f= 0;
+455        if NUT_103=1 or NUT_103=2 then drklfs_f=0.02;  /*less than once per month*/
+456        if NUT_103=3 or NUT_103=4 then drklfs_f=0.08; /*1-2 times per month*/
+457        if NUT_103=5 or NUT_103=6 then drklfs_f=0.17; /*1-2 times per week"*/
+458        if NUT_103=7 then drklfs_f=0.50; /*3-4 times per week"*/
+459        if NUT_103=8 or NUT_103=9 then drklfs_f=0.9; /*almost daily or daily*/
+460        if NUT_103=10 then drklfs_f=2.2; /*2 or more times per day*/
+461        if NUT_103A=0 or NUT_103A=. or NUT_103A=999 then drklfs_servpt= 0;
+462        if NUT_103A=1 then drklfs_servpt=0.5;
+463        if NUT_103A=2 then drklfs_servpt=1;
+464        if NUT_103A=3 then drklfs_servpt=1.5;
+465        drklfs_serv = drklfs_f * drklfs_servpt;
+466
+467        if NUT_105=0 or NUT_105=. or NUT_105=999 then whtlnfs_f= 0;
+468        if NUT_105=1 or NUT_105=2 then whtlnfs_f=0.02;  /*less than once per month*/
+469        if NUT_105=3 or NUT_105=4 then whtlnfs_f=0.08; /*1-2 times per month*/
+470        if NUT_105=5 or NUT_105=6 then whtlnfs_f=0.17; /*1-2 times per week"*/
+471        if NUT_105=7 then whtlnfs_f=0.50; /*3-4 times per week"*/
+472        if NUT_105=8 or NUT_105=9 then whtlnfs_f=0.9; /*almost daily or daily*/
+473        if NUT_105=10 then whtlnfs_f=2.2; /*2 or more times per day*/
+474        if NUT_105A=0 or NUT_105A=. or NUT_105A=999 then whtlnfs_servpt= 0;
+475        if NUT_105A=1 then whtlnfs_servpt=0.5;
+476        if NUT_105A=2 then whtlnfs_servpt=1;
+477        if NUT_105A=3 then whtlnfs_servpt=1.5;
+478        whtlnfs_serv = whtlnfs_f * whtlnfs_servpt;
+479
+480        /*nuts and seeds*/
+481
+482        if NUT_119=0 or NUT_119=. or NUT_119=999 then nts_f= 0;
+483        if NUT_119=1 or NUT_119=2 then nts_f=0.02;  /*less than once per month*/
+484        if NUT_119=3 or NUT_119=4 then nts_f=0.08; /*1-2 times per month*/
+485        if NUT_119=5 or NUT_119=6 then nts_f=0.17; /*1-2 times per week"*/
+486        if NUT_119=7 then nts_f=0.50; /*3-4 times per week"*/
+487        if NUT_119=8 or NUT_119=9 then nts_f=0.9; /*almost daily or daily*/
+488        if NUT_119=10 then nts_f=2.2; /*2 or more times per day*/
+489        if NUT_119A=0 or NUT_119A=. or NUT_119A=999 then nts_servpt= 0;
+490        if NUT_119A=1 then nts_servpt=0.5;
+491        if NUT_119A=2 then nts_servpt=1;
+492        if NUT_119A=3 then nts_servpt=1.5;
+493        nts_serv = nts_f * nts_servpt;
+494
+495        if NUT_120=0 or NUT_120=. or NUT_120=999 then flxsds_f= 0;
+496        if NUT_120=1 or NUT_120=2 then flxsds_f=0.02;  /*less than once per month*/
+497        if NUT_120=3 or NUT_120=4 then flxsds_f=0.08; /*1-2 times per month*/
+498        if NUT_120=5 or NUT_120=6 then flxsds_f=0.17; /*1-2 times per week"*/
+499        if NUT_120=7 then flxsds_f=0.50; /*3-4 times per week"*/
+500        if NUT_120=8 or NUT_120=9 then flxsds_f=0.9; /*almost daily or daily*/
+501        if NUT_120=10 then flxsds_f=2.2; /*2 or more times per day*/
+502        if NUT_120A=0 or NUT_120A=. or NUT_120A=999 then flxsds_servpt= 0;
+503        if NUT_120A=1 then flxsds_servpt=0.5;
+504        if NUT_120A=2 then flxsds_servpt=1;
+505        if NUT_120A=3 then flxsds_servpt=1.5;
+506        flxsds_serv = flxsds_f * flxsds_servpt;
+507
+508        if NUT_121=0 or NUT_121=. or NUT_121=999 then thrsds_f= 0;
+509        if NUT_121=1 or NUT_121=2 then thrsds_f=0.02;  /*less than once per month*/
+510        if NUT_121=3 or NUT_121=4 then thrsds_f=0.08; /*1-2 times per month*/
+511        if NUT_121=5 or NUT_121=6 then thrsds_f=0.17; /*1-2 times per week"*/
+512        if NUT_121=7 then thrsds_f=0.50; /*3-4 times per week"*/
+513        if NUT_121=8 or NUT_121=9 then thrsds_f=0.9; /*almost daily or daily*/
+514        if NUT_121=10 then thrsds_f=2.2; /*2 or more times per day*/
+515        if NUT_121A=0 or NUT_121A=. or NUT_121A=999 then thrsds_servpt= 0;
+516        if NUT_121A=1 then thrsds_servpt=0.5;
+517        if NUT_121A=2 then thrsds_servpt=1;
+518        if NUT_121A=3 then thrsds_servpt=1.5;
+519        thrsds_serv = thrsds_f * thrsds_servpt;
+520
+521
+522        /*total seafood and plant protein inlcude legume.
+523        !!!!!legume will be added during calculation of seafood score due to legume allocation */
+524        tsfdplprot_serv = cnndtn_serv + sllfs_serv + drklfs_serv + whtlnfs_serv + nts_serv + flxsds_serv + thrsds_serv ;
+525
+526        /*total protein*/
+527        tprot_serv = CSSE_MEAT_ALT;
+528
+529        /*empty calories*/
+530        if NUT_58=0 or NUT_58=. or NUT_58=999 then bkdptts_f= 0;
+531        if NUT_58=1 or NUT_58=2 then bkdptts_f=0.02;  /*less than once per month*/
+532        if NUT_58=3 or NUT_58=4 then bkdptts_f=0.08; /*1-2 times per month*/
+533        if NUT_58=5 or NUT_58=6 then bkdptts_f=0.17; /*1-2 times per week"*/
+534        if NUT_58=7 then bkdptts_f=0.50; /*3-4 times per week"*/
+535        if NUT_58=8 or NUT_58=9 then bkdptts_f=0.9; /*almost daily or daily*/
+536        if NUT_58=10 then bkdptts_f=2.2; /*2 or more times per day*/
+537        if NUT_58B=0 or NUT_58B=. or NUT_58B=999 then srcrmptt_f=0; /*to calculate number of serving of sour cream added to potatoes*/
+538        if NUT_58B=1 then srcrmptt_f=0.25 * bkdptts_f;
+539        if NUT_58B=2 then srcrmptt_f=0.50 * bkdptts_f;
+540        if NUT_58B=3 then srcrmptt_f=0.75 * bkdptts_f;
+541        if NUT_58B=4 then srcrmptt_f= bkdptts_f;
+542        if NUT_58C=. or NUT_58C=999 or NUT_58C=0 then srcrmptt_servpt=0;
+543        if NUT_58C=1 then srcrmptt_servpt=0.5;
+544        if NUT_58C=2 then srcrmptt_servpt=1;
+545        if NUT_58C=3 then srcrmptt_servpt=1.5;
+546        srcrmptt_serv = srcrmptt_f * srcrmptt_servpt;
+547
+548        if NUT_58D=0 or NUT_58D=. or NUT_58D=999 then mrgrnptt_f=0; /*to calculate number of serving of margarine added to potatoes*/
+549        if NUT_58D=1 then mrgrnptt_f=0.25;
+550        if NUT_58D=2 then mrgrnptt_f=0.50;
+551        if NUT_58D=3 then mrgrnptt_f=0.75;
+552        if NUT_58D=4 then mrgrnptt_f=1.00;
+553        if NUT_58E=0 or NUT_58E=. or NUT_58E=999 then bttrptt_f=0; /*to calculate number of serving of butter added to potatoes*/
+554        if NUT_58E=1 then bttrptt_f=0.25;
+555        if NUT_58E=2 then bttrptt_f=0.50;
+556        if NUT_58E=3 then bttrptt_f=0.75;
+557        if NUT_58E=4 then bttrptt_f=1.00;
+558        if NUT_58F=0 or NUT_58F=. or NUT_58F=999 then mrgrnbttrptt_servpt=0;
+559        if NUT_58F=1 then mrgrnbttrptt_servpt=0.5;
+560        if NUT_58F=2 then mrgrnbttrptt_servpt=1;
+561        if NUT_58F=3 then mrgrnbttrptt_servpt=1.5;
+562        mrgrnptt_serv = bkdptts_f * mrgrnptt_f * mrgrnbttrptt_servpt;
+563        bttrptt_serv = bkdptts_f * bttrptt_f * mrgrnbttrptt_servpt;
+564
+565        if NUT_68=0 or NUT_68=. or NUT_68=999 then pnck_f= 0;
+566        if NUT_68=1 or NUT_68=2 then pnck_f=0.02;  /*less than once per month*/
+567        if NUT_68=3 or NUT_68=4 then pnck_f=0.08; /*1-2 times per month*/
+568        if NUT_68=5 or NUT_68=6 then pnck_f=0.17; /*1-2 times per week"*/
+569        if NUT_68=7 then pnck_f=0.50; /*3-4 times per week"*/
+570        if NUT_68=8 or NUT_68=9 then pnck_f=0.9; /*almost daily or daily*/
+571        if NUT_68=10 then pnck_f=2.2; /*2 or more times per day*/
+572        if NUT_68B=0 or NUT_68B=. or NUT_68B=999 then mrgrnpnck_f=0; /*to calculate number of serving of margarine added to pancakes and waffles */
+573        if NUT_68B=1 then mrgrnpnck_f=0.25;
+574        if NUT_68B=2 then mrgrnpnck_f=0.50;
+575        if NUT_68B=3 then mrgrnpnck_f=0.75;
+576        if NUT_68B=4 then mrgrnpnck_f=1.00;
+577        if NUT_68C=0 or NUT_68C=. or NUT_68C=999 then bttrpnck_f=0; /*to calculate number of serving of butter added to pancakes and waffles */
+578        if NUT_68C=1 then bttrpnck_f=0.25;
+579        if NUT_68C=2 then bttrpnck_f=0.50;
+580        if NUT_68C=3 then bttrpnck_f=0.75;
+581        if NUT_68C=4 then bttrpnck_f=1.00;
+582        if NUT_68D=0 or NUT_68D=. or NUT_68D=999 then mrgrnbttrpnck_servpt=0;
+583        if NUT_68D=1 then mrgrnbttrpnck_servpt=0.5;
+584        if NUT_68D=2 then mrgrnbttrpnck_servpt=1;
+585        if NUT_68D=3 then mrgrnbttrpnck_servpt=1.5;
+586        if NUT_68E=0 or NUT_68E=. OR NUT_68E=999 then srppnck_f=0; /*to calculate number of serving of syrup added to pancakes and waffles */
+587        if NUT_68E=1 then srppnck_f=0.25;
+588        if NUT_68E=2 then srppnck_f=0.50;
+589        if NUT_68E=3 then srppnck_f=0.75;
+590        if NUT_68E=4 then srppnck_f=1.00;
+591        if NUT_68F=0 or NUT_68F=. OR NUT_68F=999 then srppnck_servpt=0;
+592        if NUT_68F=1 then srppnck_servpt=0.5;
+593        if NUT_68F=2 then srppnck_servpt=1;
+594        if NUT_68F=3 then srppnck_servpt=1.5;
+595        mrgrnpnck_serv = pnck_f * mrgrnpnck_f * mrgrnbttrpnck_servpt;
+596        bttrpnck_serv = pnck_f * bttrpnck_f * mrgrnbttrpnck_servpt;
+597        srppnck_serv = pnck_f * srppnck_f * srppnck_servpt;
+598
+599        if NUT_73=0 or NUT_73=. or NUT_73=999 then bgls_f= 0;
+600        if NUT_73=1 or NUT_73=2 then bgls_f=0.02;  /*less than once per month*/
+601        if NUT_73=3 or NUT_73=4 then bgls_f=0.08; /*1-2 times per month*/
+602        if NUT_73=5 or NUT_73=6 then bgls_f=0.17; /*1-2 times per week"*/
+603        if NUT_73=7 then bgls_f=0.50; /*3-4 times per week"*/
+604        if NUT_73=8 or NUT_73=9 then bgls_f=0.9; /*almost daily or daily*/
+605        if NUT_73=10 then bgls_f=2.2; /*2 or more times per day*/
+606        if NUT_73C=0 or NUT_73C=. or NUT_73C=999 then mrgrnbgls_f=0; /*to calculate number of serving of margarine added to bagels or english muffins */
+607        if NUT_73C=1 then mrgrnbgls_f=0.25;
+608        if NUT_73C=2 then mrgrnbgls_f=0.50;
+609        if NUT_73C=3 then mrgrnbgls_f=0.75;
+610        if NUT_73C=4 then mrgrnbgls_f=1.00;
+611        if NUT_73D=0 or NUT_73D=. or NUT_73D=999 then bttrbgls_f=0; /*to calculate number of serving of butter added to bagels or english muffins */
+612        if NUT_73D=1 then bttrbgls_f=0.25;
+613        if NUT_73D=2 then bttrbgls_f=0.50;
+614        if NUT_73D=3 then bttrbgls_f=0.75;
+615        if NUT_73D=4 then bttrbgls_f=1.00;
+616        if NUT_73E=0 or NUT_73E=. or NUT_73E=999 then mrgrnbttrbgls_servpt=0;
+617        if NUT_73E=1 then mrgrnbttrbgls_servpt=0.5;
+618        if NUT_73E=2 then mrgrnbttrbgls_servpt=1;
+619        if NUT_73E=3 then mrgrnbttrbgls_servpt=1.5;
+620        if NUT_73F=0 or NUT_73F=. or NUT_73F=999 then crmchsbgls_f=0; /*to calculate number of serving of cream chesse added to bagels or english muffins */
+621        if NUT_73F=1 then crmchsbgls_f=0.25;
+622        if NUT_73F=2 then crmchsbgls_f=0.50;
+623        if NUT_73F=3 then crmchsbgls_f=0.75;
+624        if NUT_73F=4 then crmchsbgls_f=1.00;
+625        if NUT_73G=0 or NUT_73G=. or NUT_73G=999 then crmchsbgls_servpt=0;
+626        if NUT_73G=1 then crmchsbgls_servpt=0.5;
+627        if NUT_73G=2 then crmchsbgls_servpt=1;
+628        if NUT_73G=3 then crmchsbgls_servpt=1.5;
+629        mrgrnbgls_serv = bgls_f * mrgrnbgls_f * mrgrnbttrbgls_servpt;
+630        bttrbgls_serv = bgls_f * bttrbgls_f * mrgrnbttrbgls_servpt;
+631        crmchsbgls_serv = bgls_f * crmchsbgls_f * crmchsbgls_servpt;
+632
+633        if NUT_74=0 or NUT_74=. or NUT_74=999 then brdsndwch_f= 0;
+634        if NUT_74=1 or NUT_74=2 then brdsndwch_f=0.02;  /*less than once per month*/
+635        if NUT_74=3 or NUT_74=4 then brdsndwch_f=0.08; /*1-2 times per month*/
+636        if NUT_74=5 or NUT_74=6 then brdsndwch_f=0.17; /*1-2 times per week"*/
+637        if NUT_74=7 then brdsndwch_f=0.50; /*3-4 times per week"*/
+638        if NUT_74=8 or NUT_74=9 then brdsndwch_f=0.9; /*almost daily or daily*/
+639        if NUT_74=10 then brdsndwch_f=2.2; /*2 or more times per day*/
+640        if NUT_74E=0 or NUT_74E=. or NUT_74E=999 then mrgrnbrdsndwch_f=0; /*to calculate number of serving of margarine added to breads, rolls, flatbreads as part of sandwiches */
+641        if NUT_74E=1 then mrgrnbrdsndwch_f=0.25;
+642        if NUT_74E=2 then mrgrnbrdsndwch_f=0.50;
+643        if NUT_74E=3 then mrgrnbrdsndwch_f=0.75;
+644        if NUT_74E=4 then mrgrnbrdsndwch_f=1.00;
+645        if NUT_74F=0 or NUT_74F=. or NUT_74F=999 then bttrbrdsndwch_f=0; /*to calculate number of serving of butter added to breads, rolls, flatbreads as part of sandwiches */
+646        if NUT_74F=1 then bttrbrdsndwch_f=0.25;
+647        if NUT_74F=2 then bttrbrdsndwch_f=0.50;
+648        if NUT_74F=3 then bttrbrdsndwch_f=0.75;
+649        if NUT_74F=4 then bttrbrdsndwch_f=1.00;
+650        if NUT_74G=0 or NUT_74G=. or NUT_74G=999 then mrgrnbttrbrdsndwch_servpt=0;
+651        if NUT_74G=1 then mrgrnbttrbrdsndwch_servpt=0.5;
+652        if NUT_74G=2 then mrgrnbttrbrdsndwch_servpt=1;
+653        if NUT_74G=3 then mrgrnbttrbrdsndwch_servpt=1.5;
+654        mrgrnbrdsndwch_serv = brdsndwch_f * mrgrnbrdsndwch_f + mrgrnbttrbrdsndwch_servpt;
+655        bttrbrdsndwch_serv = brdsndwch_f * bttrbrdsndwch_f + mrgrnbttrbrdsndwch_servpt;
+656
+657        if NUT_75=0 or NUT_75=. or NUT_75=999 then brdsrlls_f= 0;
+658        if NUT_75=1 or NUT_75=2 then brdsrlls_f=0.02;  /*less than once per month*/
+659        if NUT_75=3 or NUT_75=4 then brdsrlls_f=0.08; /*1-2 times per month*/
+660        if NUT_75=5 or NUT_75=6 then brdsrlls_f=0.17; /*1-2 times per week"*/
+661        if NUT_75=7 then brdsrlls_f=0.50; /*3-4 times per week"*/
+662        if NUT_75=8 or NUT_75=9 then brdsrlls_f=0.9; /*almost daily or daily*/
+663        if NUT_75=10 then brdsrlls_f=2.2; /*2 or more times per day*/
+664        if NUT_75C=0 or NUT_75C=. or NUT_75C=999 then mrgrnbrdsrlls_f=0; /*to calculate number of serving of margarine added to breads and rolls not as part of sandwiches */
+665        if NUT_75C=1 then mrgrnbrdsrlls_f=0.25;
+666        if NUT_75C=2 then mrgrnbrdsrlls_f=0.50;
+667        if NUT_75C=3 then mrgrnbrdsrlls_f=0.75;
+668        if NUT_75C=4 then mrgrnbrdsrlls_f=1.00;
+669        if NUT_75D=0 or NUT_75D=. or NUT_75D=999 then bttrbrdsrlls_f=0; /*to calculate number of serving of butter added to breads and rolls not as part of sandwiches */
+670        if NUT_75D=1 then bttrbrdsrlls_f=0.25;
+671        if NUT_75D=2 then bttrbrdsrlls_f=0.50;
+672        if NUT_75D=3 then bttrbrdsrlls_f=0.75;
+673        if NUT_75D=4 then bttrbrdsrlls_f=1.00;
+674        if NUT_75E=0 or NUT_75E=. or NUT_75E=999 then mrgrnbttrbrdsrlls_servpt=0;
+675        if NUT_75E=1 then mrgrnbttrbrdsrlls_servpt=0.5;
+676        if NUT_75E=2 then mrgrnbttrbrdsrlls_servpt=1;
+677        if NUT_75E=3 then mrgrnbttrbrdsrlls_servpt=1.5;
+678        if NUT_75F=0 or NUT_75F=. or NUT_75F=999 then crmchsbrdsrlls_f=0; /*to calculate number of serving of cream chesse added to breads and rolls not as part of sandwiches */
+679        if NUT_75F=1 then crmchsbrdsrlls_f=0.25;
+680        if NUT_75F=2 then crmchsbrdsrlls_f=0.50;
+681        if NUT_75F=3 then crmchsbrdsrlls_f=0.75;
+682        if NUT_75F=4 then crmchsbrdsrlls_f=1.00;
+683        if NUT_75G=0 or NUT_75G=. or NUT_75G=999 then crmchsbrdsrlls_servpt=0;
+684        if NUT_75G=1 then crmchsbrdsrlls_servpt=0.5;
+685        if NUT_75G=2 then crmchsbrdsrlls_servpt=1;
+686        if NUT_75G=3 then crmchsbrdsrlls_servpt=1.5;
+687        mrgrnbrdsrlls_serv = brdsrlls_f * mrgrnbrdsrlls_f * mrgrnbttrbrdsrlls_servpt;
+688        bttrbrdsrlls_serv = brdsrlls_f * bttrbrdsrlls_f * mrgrnbttrbrdsrlls_servpt;
+689        crmchsbrdsrlls_serv = brdsrlls_f * crmchsbrdsrlls_f * crmchsbrdsrlls_servpt;
+690
+691        if NUT_67=0 or NUT_67=. or NUT_67=999 then rice_f= 0;
+692        if NUT_67=1 or NUT_67=2 then rice_f=0.02;  /*less than once per month*/
+693        if NUT_67=3 or NUT_67=4 then rice_f=0.08; /*1-2 times per month*/
+694        if NUT_67=5 or NUT_67=6 then rice_f=0.17; /*1-2 times per week"*/
+695        if NUT_67=7 then rice_f=0.50; /*3-4 times per week"*/
+696        if NUT_67=8 or NUT_67=9 then rice_f=0.9; /*almost daily or daily*/
+697        if NUT_67=10 then rice_f=2.2; /*2 or more times per day*/
+698        if NUT_67B=0 or NUT_67B=. or NUT_67B=999 then bttrmrgrnrice_serv=0; /*since only serving frequency is provided, 1 serving is assumed*/
+699        if NUT_67B=1 then bttrmrgrnrice_serv=0.25 * rice_f;
+700        if NUT_67B=2 then bttrmrgrnrice_serv=0.5 * rice_f;
+701        if NUT_67B=3 then bttrmrgrnrice_serv=0.75 * rice_f;
+702        if NUT_67B=4 then bttrmrgrnrice_serv=rice_f;
+703
+704        if NUT_72=0 or NUT_72=. or NUT_72=999 then pstspghtt_f= 0;
+705        if NUT_72=1 or NUT_72=2 then pstspghtt_f=0.02;  /*less than once per month*/
+706        if NUT_72=3 or NUT_72=4 then pstspghtt_f=0.08; /*1-2 times per month*/
+707        if NUT_72=5 or NUT_72=6 then pstspghtt_f=0.17; /*1-2 times per week"*/
+708        if NUT_72=7 then pstspghtt_f=0.50; /*3-4 times per week"*/
+709        if NUT_72=8 or NUT_72=9 then pstspghtt_f=0.9; /*almost daily or daily*/
+710        if NUT_72=10 then pstspghtt_f=2.2; /*2 or more times per day*/
+711        if NUT_72D=0 or NUT_72D=. or NUT_72D=999 then bttrmrgrnpstspghtt_serv=0; /*since only serving frequency is provided, 1 serving is assumed*/
+712        if NUT_72D=1 then bttrmrgrnpstspghtt_serv=0.25 * pstspghtt_f;
+713        if NUT_72D=2 then bttrmrgrnpstspghtt_serv=0.5 * pstspghtt_f;
+714        if NUT_72D=3 then bttrmrgrnpstspghtt_serv=0.75 * pstspghtt_f;
+715        if NUT_72D=4 then bttrmrgrnpstspghtt_serv=pstspghtt_f;
+716
+717        if NUT_106=0 or NUT_106=. or NUT_106=999 then bttrmrgrncook_serv= 0; /*since only serving frequency is provided, 1 serving is assumed per consumption*/
+718        if NUT_106=1 or NUT_106=2 then bttrmrgrncook_serv=0.02;  /*less than once per month*/
+719        if NUT_106=3 or NUT_106=4 then bttrmrgrncook_serv=0.08; /*1-2 times per month*/
+720        if NUT_106=5 or NUT_106=6 then bttrmrgrncook_serv=0.17; /*1-2 times per week"*/
+721        if NUT_106=7 then bttrmrgrncook_serv=0.50; /*3-4 times per week"*/
+722        if NUT_106=8 or NUT_106=9 then bttrmrgrncook_serv=0.9; /*almost daily or daily*/
+723        if NUT_106=10 then bttrmrgrncook_serv=2.2; /*2 or more times per day*/
+724
+725        oatmeal = NUT_17A + NUT_17B;
+726        if oatmeal=. then tml_f=0;
+727        if oatmeal=0 then tml_f=0;
+728        if oatmeal=999 then tml_f=0;
+729        if oatmeal=1998 then tml_f=0;
+730        if oatmeal=1000 then tml_f=0.02; /*less than once per month*/
+731        if oatmeal=1003 then tml_f=0.05; /*1-2 time per month*/
+732        if oatmeal=1004 then tml_f=0.07; /*half time per week*/
+733        if oatmeal=1005 then tml_f=0.14; /*once per week*/
+734        if oatmeal=1 or oatmeal=2 or oatmeal=3 or oatmeal=4 or oatmeal = 5 then tml_f=0.02;
+735        if oatmeal=6 or oatmeal=7 or oatmeal=8 then tml_f=0.08;
+736        if oatmeal=9 or oatmeal=10 or oatmeal=11 or oatmeal=12 then tml_f=0.17;
+737        if oatmeal=13 or oatmeal=14 or oatmeal=15 then tml_f=0.5;
+738        if oatmeal=16 or oatmeal=17 or oatmeal=18 then tml_f=0.9;
+739        if oatmeal=19 or oatmeal=20 then tml_f=2.2;
+740        if NUT_17D=0 or NUT_17D=. or NUT_17D=999 then bttrmrgrntml_serv=0; /*since only serving frequency is provided, 1 serving is assumed per consumption*/
+741        if NUT_17D=1 then bttrmrgrntml_serv = tml_f * 0.25;
+742        if NUT_17D=2 then bttrmrgrntml_serv = tml_f * 0.5;
+743        if NUT_17D=3 then bttrmrgrntml_serv = tml_f * 0.75;
+744        if NUT_17D=4 then bttrmrgrntml_serv = tml_f ;
+745
+746        bttrmrgrn_serv = 0.5*(bttrmrgrnrice_serv + bttrmrgrnpstspghtt_serv + bttrmrgrncook_serv + bttrmrgrntml_serv);
+747
+748        mrgrn_serv = mrgrnptt_serv + mrgrnpnck_serv + mrgrnbgls_serv + mrgrnbrdsndwch_serv + mrgrnbrdsrlls_serv + bttrmrgrn_serv;
+749        bttr_serv = bttrptt_serv + bttrpnck_serv + bttrbgls_serv + bttrbrdsndwch_serv + bttrbrdsrlls_serv + bttrmrgrn_serv;
+750        srcrm_serv = srcrmptt_serv;
+751        crmch_serv = crmchsbgls_serv + crmchsbrdsrlls_serv;
+752        srp_serv = srppnck_serv;
+753
+754
+755        if NUT_144A=0 or NUT_144A=. OR NUT_144A=999 then tmrgrn_serv=mrgrn_serv;
+756        if NUT_144A=1 then tmrgrn_serv=mrgrn_serv * 0.25 * 0.5 + mrgrn_serv * 0.75;
+757        if NUT_144A=2 then tmrgrn_serv=mrgrn_serv * 0.5 * 0.5 + mrgrn_serv * 0.5;
+758        if NUT_144A=3 then tmrgrn_serv=mrgrn_serv * 0.75 * 0.5 + mrgrn_serv * 0.25;
+759        if NUT_144A=4 then tmrgrn_serv=mrgrn_serv * 0.5;
+760
+761        if NUT_145A=0 or NUT_145A=. or NUT_145A=999 then tbttr_serv=bttr_serv;
+762        if NUT_145A=1 then tbttr_serv=bttr_serv * 0.25 * 0.5 + bttr_serv * 0.75;
+763        if NUT_145A=2 then tbttr_serv=bttr_serv * 0.5 * 0.5 + bttr_serv * 0.5;
+764        if NUT_145A=3 then tbttr_serv=bttr_serv * 0.75 * 0.5 + bttr_serv * 0.25;
+765        if NUT_145A=4 then tbttr_serv=bttr_serv * 0.5;
+766
+767        if NUT_147A=0 or NUT_147A=. or NUT_147A=999 then tsrcrm_serv=srcrm_serv;
+768        if NUT_147A=1 then tsrcrm_serv=srcrm_serv * 0.25 * 0.5 + srcrm_serv * 0.75;
+769        if NUT_147A=2 then tsrcrm_serv=srcrm_serv * 0.5 * 0.5 + srcrm_serv * 0.50;
+770        if NUT_147A=3 then tsrcrm_serv=srcrm_serv * 0.75 * 0.5 + srcrm_serv * 0.25;
+771        if NUT_147A=4 then tsrcrm_serv=srcrm_serv * 0.5;
+772
+773        if NUT_148A=0 or NUT_148A=. or NUT_148A=999 then tcrmch_serv=crmch_serv;
+774        if NUT_148A=1 then tcrmch_serv=crmch_serv * 0.25 * 0.5 + crmch_serv * 0.75;
+775        if NUT_148A=2 then tcrmch_serv=crmch_serv * 0.5 * 0.5 + crmch_serv * 0.5;
+776        if NUT_148A=3 then tcrmch_serv=crmch_serv * 0.75 * 0.5 + crmch_serv * 0.25;
+777        if NUT_148A=4 then tcrmch_serv=crmch_serv * 0.5;
+778
+779
+780        if NUT_5=0 or NUT_5=. or NUT_5=999 then thrfrtdrks_f=0;
+781        if NUT_5=1 then thrfrtdrks_f=0.02; /*less than once per month*/
+782        if NUT_5=2 then thrfrtdrks_f=0.08; /*2-3 times per month*/
+783        if NUT_5=3 then thrfrtdrks_f=0.17; /*1-2 times per week*/
+784        if NUT_5=4 then thrfrtdrks_f=0.5; /*3-4 glass, can or bottle per week*/
+785        if NUT_5=5 or NUT_5=6 then thrfrtdrks_f=0.9; /*almost daily or daily*/
+786        if NUT_5=7 then thrfrtdrks_f=2.2; /*2-3 times per day*/
+787        if NUT_5=8 then thrfrtdrks_f=4.5; /*4-5 times per day*/
+788        if NUT_5=9 then thrfrtdrks_f=6; /*6 or more times per day*/
+789        if NUT_5A=0 or NUT_5A=. or NUT_5A=999 then thrfrtdrks_servpt=0;
+790        if NUT_5A=1 then thrfrtdrks_servpt=0.5;
+791        if NUT_5A=2 then thrfrtdrks_servpt=1;
+792        if NUT_5A=3 then thrfrtdrks_servpt=1.5;
+793        thrfrtdrks_serv = thrfrtdrks_f * thrfrtdrks_servpt;
+794        if NUT_5B=0 or NUT_5B=. or NUT_5B=999 then tthrfrtdrks_serv=thrfrtdrks_serv;
+795        if NUT_5B=1 then tthrfrtdrks_serv=thrfrtdrks_serv * 0.75;
+796        if NUT_5B=2 then tthrfrtdrks_serv=thrfrtdrks_serv * 0.5;
+797        if NUT_5B=3 then tthrfrtdrks_serv=thrfrtdrks_serv * 0.25;
+798        if NUT_5B=4 then tthrfrtdrks_serv=thrfrtdrks_serv * 0;
+799
+800        if NUT_7=0 or NUT_7=. or NUT_7=999 then chcltmlk_f=0;
+801        if NUT_7=1 then chcltmlk_f=0.02; /*less than once per month*/
+802        if NUT_7=2 then chcltmlk_f=0.08; /*2-3 times per month*/
+803        if NUT_7=3 then chcltmlk_f=0.17; /*1-2 times per week*/
+804        if NUT_7=4 then chcltmlk_f=0.5; /*3-4 glass, can or bottle per week*/
+805        if NUT_7=5 or NUT_7=6 then chcltmlk_f=0.9; /*almost daily or daily*/
+806        if NUT_7=7 then chcltmlk_f=2.2; /*2-3 times per day*/
+807        if NUT_7=8 then chcltmlk_f=4.5; /*4-5 times per day*/
+808        if NUT_7=9 then chcltmlk_f=6; /*6 or more times per day*/
+809        if NUT_7A=0 or NUT_7A=. or NUT_7A=999 then chcltmlk_servpt=0;
+810        if NUT_7A=1 then chcltmlk_servpt=0.5;
+811        if NUT_7A=2 then chcltmlk_servpt=1;
+812        if NUT_7A=3 then chcltmlk_servpt=1.5;
+813        chcltmlk_serv = chcltmlk_f * chcltmlk_servpt;
+814        if NUT_7B=0 or NUT_7B=999 then tchcltmlk_serv=chcltmlk_serv;
+815        if NUT_7B=. then tchcltmlk_serv=0;
+816        if NUT_7B=1 then tchcltmlk_serv=chcltmlk_serv * 0.25 * 0.5 + chcltmlk_serv * 0.75;
+817        if NUT_7B=2 then tchcltmlk_serv=chcltmlk_serv * 0.5 * 0.5 + chcltmlk_serv * 0.5;
+818        if NUT_7B=3 then tchcltmlk_serv=chcltmlk_serv * 0.75 * 0.5 + chcltmlk_serv * 0.25;
+819        if NUT_7B=4 then tchcltmlk_serv=chcltmlk_serv * 0.5;
+820
+821        if NUT_8=0 or NUT_8=. or NUT_8=999 then mlkshks_f=0;
+822        if NUT_8=1 then mlkshks_f=0.02; /*less than once per month*/
+823        if NUT_8=2 then mlkshks_f=0.08; /*2-3 times per month*/
+824        if NUT_8=3 then mlkshks_f=0.17; /*1-2 times per week*/
+825        if NUT_8=4 then mlkshks_f=0.5; /*3-4 glass, can or bottle per week*/
+826        if NUT_8=5 or NUT_8=6 then mlkshks_f=0.9; /*almost daily or daily*/
+827        if NUT_8=7 then mlkshks_f=2.2; /*2-3 times per day*/
+828        if NUT_8=8 then mlkshks_f=4.5; /*4-5 times per day*/
+829        if NUT_8=9 then mlkshks_f=6; /*6 or more times per day*/
+830        if NUT_8A=0 or NUT_8A=. or NUT_8A=999 then mlkshks_servpt=0;
+831        if NUT_8A=1 then mlkshks_servpt=0.5;
+832        if NUT_8A=2 then mlkshks_servpt=1;
+833        if NUT_8A=3 then mlkshks_servpt=1.5;
+834        mlkshks_serv = mlkshks_f * mlkshks_servpt;
+835
+836        if NUT_10=0 or NUT_10=. or NUT_10=999 then sftdrnks_f=0;
+837        if NUT_10=1 then sftdrnks_f=0.02; /*less than once per month*/
+838        if NUT_10=2 then sftdrnks_f=0.08; /*2-3 times per month*/
+839        if NUT_10=3 then sftdrnks_f=0.17; /*1-2 times per week*/
+840        if NUT_10=4 then sftdrnks_f=0.5; /*3-4 glass, can or bottle per week*/
+841        if NUT_10=5 or NUT_10=6 then sftdrnks_f=0.9; /*almost daily or daily*/
+842        if NUT_10=7 then sftdrnks_f=2.2; /*2-3 times per day*/
+843        if NUT_10=8 then sftdrnks_f=4.5; /*4-5 times per day*/
+844        if NUT_10=9 then sftdrnks_f=6; /*6 or more times per day*/
+845        if NUT_10A=0 or NUT_10A=. or NUT_10A=999 then sftdrnks_servpt=0;
+846        if NUT_10A=1 then sftdrnks_servpt=0.5;
+847        if NUT_10A=2 then sftdrnks_servpt=1;
+848        if NUT_10A=3 then sftdrnks_servpt=1.5;
+849        sftdrnks_serv = sftdrnks_f * sftdrnks_servpt;
+850        if NUT_10B=0 or NUT_10B=999 then tsftdrnks_serv=sftdrnks_serv;
+851        if NUT_10B=. then tsftdrnks_serv=0;
+852        if NUT_10B=1 then tsftdrnks_serv=sftdrnks_serv * 0.75;
+853        if NUT_10B=2 then tsftdrnks_serv=sftdrnks_serv * 0.5;
+854        if NUT_10B=3 then tsftdrnks_serv=sftdrnks_serv * 0.25;
+855        if NUT_10B=4 then tsftdrnks_serv=sftdrnks_serv * 0;
+856
+857        if NUT_11A + NUT_11B=. then sprtsdrnks_f=0;
+858        if NUT_11A + NUT_11B=999 then sprtsdrnks_f=0;
+859        if NUT_11A + NUT_11B=1998 then sprtsdrnks_f=0;
+860        if NUT_11A + NUT_11B=0 then sprtsdrnks_f=0;
+861        if NUT_11A + NUT_11B=1 or NUT_11A + NUT_11B=2 or NUT_11A + NUT_11B=3 then sprtsdrnks_f=0.02; /*less than once per month*/
+862        if NUT_11A + NUT_11B=4 or NUT_11A + NUT_11B=5 then sprtsdrnks_f=0.08; /* 2-3 times per month*/
+863        if NUT_11A + NUT_11B=6 or NUT_11A + NUT_11B=7 then sprtsdrnks_f=0.17; /* 1-2 times per week*/
+864        if NUT_11A + NUT_11B=8 or NUT_11A + NUT_11B=9 then sprtsdrnks_f=0.5; /*3-4 times per week*/
+865        if NUT_11A + NUT_11B=10 or NUT_11A + NUT_11B=11 or NUT_11A + NUT_11B=12 then sprtsdrnks_f=0.9; /*almost daily or daily*/
+866        if NUT_11A + NUT_11B=13 or NUT_11A + NUT_11B=14 then sprtsdrnks_f=2.2; /*2-3 times per day*/
+867        if NUT_11A + NUT_11B=15 or NUT_11A + NUT_11B=16 then sprtsdrnks_f=4.5; /*4-5 times per day*/
+868        if NUT_11A + NUT_11B=17 or NUT_11A + NUT_11B=18 then sprtsdrnks_f=6; /*6 or more times per day*/
+869        if NUT_11C=0 or NUT_11C=. or NUT_11C=999 then sprtsdrnks_servpt=0;
+870        if NUT_11C=1 then sprtsdrnks_servpt=0.5;
+871        if NUT_11C=2 then sprtsdrnks_servpt=1;
+872        if NUT_11C=3 then sprtsdrnks_servpt=1.5;
+873        sprtsdrnks_serv = sprtsdrnks_f * sprtsdrnks_servpt;
+874
+875        if NUT_12=0 or NUT_12=. or NUT_12=999 then nrgydrnks_f=0;
+876        if NUT_12=1 then nrgydrnks_f=0.02; /*less than once per month*/
+877        if NUT_12=2 then nrgydrnks_f=0.08; /*2-3 times per month*/
+878        if NUT_12=3 then nrgydrnks_f=0.17; /*1-2 times per week*/
+879        if NUT_12=4 then nrgydrnks_f=0.5; /*3-4 glass, can or bottle per week*/
+880        if NUT_12=5 or NUT_12=6 then nrgydrnks_f=0.9; /*almost daily or daily*/
+881        if NUT_12=7 then nrgydrnks_f=2.2; /*2-3 times per day*/
+882        if NUT_12=8 then nrgydrnks_f=4.5; /*4-5 times per day*/
+883        if NUT_12=9 then nrgydrnks_f=6; /*6 or more times per day*/
+884        if NUT_12A=0 or NUT_12A=. or NUT_12A=999 then nrgydrnks_servpt=0;
+885        if NUT_12A=1 then nrgydrnks_servpt=0.5;
+886        if NUT_12A=2 then nrgydrnks_servpt=1;
+887        if NUT_12A=3 then nrgydrnks_servpt=1.5;
+888        nrgydrnks_serv = nrgydrnks_f * nrgydrnks_servpt;
+889
+890        if NUT_76=0 or NUT_76=. or NUT_76=999 then jmjllybgls_f= 0;
+891        if NUT_76=1 or NUT_76=2 then jmjllybgls_f=0.02;  /*less than once per month*/
+892        if NUT_76=3 or NUT_76=4 then jmjllybgls_f=0.08; /*1-2 times per month*/
+893        if NUT_76=5 or NUT_76=6 then jmjllybgls_f=0.17; /*1-2 times per week"*/
+894        if NUT_76=7 then jmjllybgls_f=0.50; /*3-4 times per week"*/
+895        if NUT_76=8 or NUT_76=9 then jmjllybgls_f=0.9; /*almost daily or daily*/
+896        if NUT_76=10 then jmjllybgls_f=2.2; /*2 or more times per day*/
+897        if NUT_76A=. or NUT_76A=0 or NUT_76A=999 then jmjllybgls_servpt=0;
+898        if NUT_76A=1 then jmjllybgls_servpt=0.5;
+899        if NUT_76A=2 then jmjllybgls_servpt=1;
+900        if NUT_76A=3 then jmjllybgls_servpt=1.5;
+901        jmjllybgls_serv = jmjllybgls_f * jmjllybgls_servpt;
+902
+903        if NUT_126=0 or NUT_126=. or NUT_126=999 then frzygrt_f= 0;
+904        if NUT_126=1 or NUT_126=2 then frzygrt_f=0.02;  /*less than once per month*/
+905        if NUT_126=3 or NUT_126=4 then frzygrt_f=0.08; /*1-2 times per month*/
+906        if NUT_126=5 or NUT_126=6 then frzygrt_f=0.17; /*1-2 times per week"*/
+907        if NUT_126=7 then frzygrt_f=0.50; /*3-4 times per week"*/
+908        if NUT_126=8 or NUT_126=9 then frzygrt_f=0.9; /*almost daily or daily*/
+909        if NUT_126=10 then frzygrt_f=2.2; /*2 or more times per day*/
+910        if NUT_126A=0 or NUT_126A=. or NUT_126A=999 then frzygrt_servpt= 0;
+911        if NUT_126A=1 then frzygrt_servpt=0.5;
+912        if NUT_126A=2 then frzygrt_servpt=1;
+913        if NUT_126A=3 then frzygrt_servpt=1.5;
+914        frzygrt_serv = frzygrt_f * frzygrt_servpt;
+915
+916        if NUT_127=0 or NUT_127=. or NUT_127=999 then iccrm_f= 0;
+917        if NUT_127=1 or NUT_127=2 then iccrm_f=0.02;  /*less than once per month*/
+918        if NUT_127=3 or NUT_127=4 then iccrm_f=0.08; /*1-2 times per month*/
+919        if NUT_127=5 or NUT_127=6 then iccrm_f=0.17; /*1-2 times per week"*/
+920        if NUT_127=7 then iccrm_f=0.50; /*3-4 times per week"*/
+921        if NUT_127=8 or NUT_127=9 then iccrm_f=0.9; /*almost daily or daily*/
+922        if NUT_127=10 then iccrm_f=2.2; /*2 or more times per day*/
+923        if NUT_127A=0 or NUT_127A=. or NUT_127A=999 then iccrm_servpt= 0;
+924        if NUT_127A=1 then iccrm_servpt=0.5;
+925        if NUT_127A=2 then iccrm_servpt=1;
+926        if NUT_127A=3 then iccrm_servpt=1.5;
+927        iccrm_serv = iccrm_f * iccrm_servpt;
+928        if NUT_127B=0 or NUT_127B=. or NUT_127B=999 then ticcrm_serv = iccrm_serv;
+929        if NUT_127B=1 then ticcrm_serv=iccrm_serv * 0.25 * 0.5 + iccrm_serv * 0.75;
+930        if NUT_127B=2 then ticcrm_serv=iccrm_serv * 0.5 * 0.5 + iccrm_serv * 0.5;
+931        if NUT_127B=3 then ticcrm_serv=iccrm_serv * 0.75 * 0.5 + iccrm_serv * 0.25;
+932        if NUT_127B=4 then ticcrm_serv=iccrm_serv * 0.5;
+933
+934        if NUT_128=0 or NUT_128=. or NUT_128=999 then cake_f= 0;
+935        if NUT_128=1 or NUT_128=2 then cake_f=0.02;  /*less than once per month*/
+936        if NUT_128=3 or NUT_128=4 then cake_f=0.08; /*1-2 times per month*/
+937        if NUT_128=5 or NUT_128=6 then cake_f=0.17; /*1-2 times per week"*/
+938        if NUT_128=7 then cake_f=0.50; /*3-4 times per week"*/
+939        if NUT_128=8 or NUT_128=9 then cake_f=0.9; /*almost daily or daily*/
+940        if NUT_128=10 then cake_f=2.2; /*2 or more times per day*/
+941        if NUT_128A=0 or NUT_128A=. or NUT_128A=999 then cake_servpt= 0;
+942        if NUT_128A=1 then cake_servpt=0.5;
+943        if NUT_128A=2 then cake_servpt=1;
+944        if NUT_128A=3 then cake_servpt=1.5;
+945        cake_serv = cake_f * cake_servpt;
+946
+947        if NUT_129=0 or NUT_129=. or NUT_129=999 then ckbrwn_f= 0;
+948        if NUT_129=1 or NUT_129=2 then ckbrwn_f=0.02;  /*less than once per month*/
+949        if NUT_129=3 or NUT_129=4 then ckbrwn_f=0.08; /*1-2 times per month*/
+950        if NUT_129=5 or NUT_129=6 then ckbrwn_f=0.17; /*1-2 times per week"*/
+951        if NUT_129=7 then ckbrwn_f=0.50; /*3-4 times per week"*/
+952        if NUT_129=8 or NUT_129=9 then ckbrwn_f=0.9; /*almost daily or daily*/
+953        if NUT_129=10 then ckbrwn_f=2.2; /*2 or more times per day*/
+954        if NUT_129A=0 or NUT_129A=. or NUT_129A=999 then ckbrwn_servpt= 0;
+955        if NUT_129A=1 then ckbrwn_servpt=0.5;
+956        if NUT_129A=2 then ckbrwn_servpt=1;
+957        if NUT_129A=3 then ckbrwn_servpt=1.5;
+958        ckbrwn_serv = ckbrwn_f * ckbrwn_servpt;
+959
+960        if NUT_130=0 or NUT_130=. or NUT_130=999 then dghnts_f= 0;
+961        if NUT_130=1 or NUT_130=2 then dghnts_f=0.02;  /*less than once per month*/
+962        if NUT_130=3 or NUT_130=4 then dghnts_f=0.08; /*1-2 times per month*/
+963        if NUT_130=5 or NUT_130=6 then dghnts_f=0.17; /*1-2 times per week"*/
+964        if NUT_130=7 then dghnts_f=0.50; /*3-4 times per week"*/
+965        if NUT_130=8 or NUT_130=9 then dghnts_f=0.9; /*almost daily or daily*/
+966        if NUT_130=10 then dghnts_f=2.2; /*2 or more times per day*/
+967        if NUT_130A=0 or NUT_130A=. or NUT_130A=999 then dghnts_servpt= 0;
+968        if NUT_130A=1 then dghnts_servpt=0.5;
+969        if NUT_130A=2 then dghnts_servpt=1;
+970        if NUT_130A=3 then dghnts_servpt=1.5;
+971        dghnts_serv = dghnts_f * dghnts_servpt;
+972
+973        if NUT_131=0 or NUT_131=. or NUT_131=999 then swtmffns_f= 0;
+974        if NUT_131=1 or NUT_131=2 then swtmffns_f=0.02;  /*less than once per month*/
+975        if NUT_131=3 or NUT_131=4 then swtmffns_f=0.08; /*1-2 times per month*/
+976        if NUT_131=5 or NUT_131=6 then swtmffns_f=0.17; /*1-2 times per week"*/
+977        if NUT_131=7 then swtmffns_f=0.50; /*3-4 times per week"*/
+978        if NUT_131=8 or NUT_131=9 then swtmffns_f=0.9; /*almost daily or daily*/
+979        if NUT_131=10 then swtmffns_f=2.2; /*2 or more times per day*/
+980        if NUT_131A=0 or NUT_131A=. or NUT_131A=999 then swtmffns_servpt= 0;
+981        if NUT_131A=1 then swtmffns_servpt=0.5;
+982        if NUT_131A=2 then swtmffns_servpt=1;
+983        if NUT_131A=3 then swtmffns_servpt=1.5;
+984        swtmffns_serv = swtmffns_f * swtmffns_servpt;
+985
+986        if NUT_132=0 or NUT_132=. or NUT_132=999 then frtcrsp_f= 0;
+987        if NUT_132=1 or NUT_132=2 then frtcrsp_f=0.02;  /*less than once per month*/
+988        if NUT_132=3 or NUT_132=4 then frtcrsp_f=0.08; /*1-2 times per month*/
+989        if NUT_132=5 or NUT_132=6 then frtcrsp_f=0.17; /*1-2 times per week"*/
+990        if NUT_132=7 then frtcrsp_f=0.50; /*3-4 times per week"*/
+991        if NUT_132=8 or NUT_132=9 then frtcrsp_f=0.9; /*almost daily or daily*/
+992        if NUT_132=10 then frtcrsp_f=2.2; /*2 or more times per day*/
+993        if NUT_132A=0 or NUT_132A=. or NUT_132A=999 then frtcrsp_servpt= 0;
+994        if NUT_132A=1 then frtcrsp_servpt=0.5;
+995        if NUT_132A=2 then frtcrsp_servpt=1;
+996        if NUT_132A=3 then frtcrsp_servpt=1.5;
+997        frtcrsp_serv = frtcrsp_f * frtcrsp_servpt;
+998
+999        if NUT_133=0 or NUT_133=. or NUT_133=999 then pie_f= 0;
+1000       if NUT_133=1 or NUT_133=2 then pie_f=0.02;  /*less than once per month*/
+1001       if NUT_133=3 or NUT_133=4 then pie_f=0.08; /*1-2 times per month*/
+1002       if NUT_133=5 or NUT_133=6 then pie_f=0.17; /*1-2 times per week"*/
+1003       if NUT_133=7 then pie_f=0.50; /*3-4 times per week"*/
+1004       if NUT_133=8 or NUT_133=9 then pie_f=0.9; /*almost daily or daily*/
+1005       if NUT_133=10 then pie_f=2.2; /*2 or more times per day*/
+1006       if NUT_133A=0 or NUT_133A=. or NUT_133A=999 then pie_servpt= 0;
+1007       if NUT_133A=1 then pie_servpt=0.5;
+1008       if NUT_133A=2 then pie_servpt=1;
+1009       if NUT_133A=3 then pie_servpt=1.5;
+1010       pie_serv = pie_f * pie_servpt;
+1011
+1012       if NUT_134=0 or NUT_134=. or NUT_134=999 then chcltcndy_f= 0;
+1013       if NUT_134=1 or NUT_134=2 then chcltcndy_f=0.02;  /*less than once per month*/
+1014       if NUT_134=3 or NUT_134=4 then chcltcndy_f=0.08; /*1-2 times per month*/
+1015       if NUT_134=5 or NUT_134=6 then chcltcndy_f=0.17; /*1-2 times per week"*/
+1016       if NUT_134=7 then chcltcndy_f=0.50; /*3-4 times per week"*/
+1017       if NUT_134=8 or NUT_134=9 then chcltcndy_f=0.9; /*almost daily or daily*/
+1018       if NUT_134=10 then chcltcndy_f=2.2; /*2 or more times per day*/
+1019       if NUT_134A=0 or NUT_134A=. or NUT_134A=999 then chcltcndy_servpt= 0;
+1020       if NUT_134A=1 then chcltcndy_servpt=0.5;
+1021       if NUT_134A=2 then chcltcndy_servpt=1;
+1022       if NUT_134A=3 then chcltcndy_servpt=1.5;
+1023       chcltcndy_serv = chcltcndy_f * chcltcndy_servpt;
+1024
+1025       if NUT_135=0 or NUT_135=. or NUT_135=999 then thrcndy_f= 0;
+1026       if NUT_135=1 or NUT_135=2 then thrcndy_f=0.02;  /*less than once per month*/
+1027       if NUT_135=3 or NUT_135=4 then thrcndy_f=0.08; /*1-2 times per month*/
+1028       if NUT_135=5 or NUT_135=6 then thrcndy_f=0.17; /*1-2 times per week"*/
+1029       if NUT_135=7 then thrcndy_f=0.50; /*3-4 times per week"*/
+1030       if NUT_135=8 or NUT_135=9 then thrcndy_f=0.9; /*almost daily or daily*/
+1031       if NUT_135=10 then thrcndy_f=2.2; /*2 or more times per day*/
+1032       if NUT_135A=0 or NUT_135A=. or NUT_135A=999 then thrcndy_servpt= 0;
+1033       if NUT_135A=1 then thrcndy_servpt=0.5;
+1034       if NUT_135A=2 then thrcndy_servpt=1;
+1035       if NUT_135A=3 then thrcndy_servpt=1.5;
+1036       thrcndy_serv = thrcndy_f * thrcndy_servpt;
+1037
+1038       if NUT_138=0 or NUT_138=. or NUT_138=999 then cffdrnks_f= 0;
+1039       if NUT_138=1 or NUT_138=2 then cffdrnks_f=0.02;  /*less than once per month*/
+1040       if NUT_138=3 or NUT_138=4 then cffdrnks_f=0.08; /*1-2 times per month*/
+1041       if NUT_138=5 or NUT_138=6 then cffdrnks_f=0.17; /*1-2 times per week"*/
+1042       if NUT_138=7 then cffdrnks_f=0.50; /*3-4 times per week"*/
+1043       if NUT_138=8 or NUT_138=9 then cffdrnks_f=0.9; /*almost daily or daily*/
+1044       if NUT_138=10 then cffdrnks_f=2.2; /*2 or more times per day*/
+1045       if NUT_138A=0 or NUT_138A=. or NUT_138A=999 then cffdrnks_servpt= 0;
+1046       if NUT_138A=1 then cffdrnks_servpt=0.5;
+1047       if NUT_138A=2 then cffdrnks_servpt=1;
+1048       if NUT_138A=3 then cffdrnks_servpt=1.5;
+1049       cffdrnks_serv = cffdrnks_f * cffdrnks_servpt;
+1050
+1051       /*iced tea: 1 serving = 1 glass, can or bottle*/
+1052       if NUT_139=0 or NUT_139=. or NUT_139=999 then icdt_serv=0;
+1053       if NUT_139=1 then icdt_serv=0.02; /*less than once per month*/
+1054       if NUT_139=2 then icdt_serv=0.08; /*1-3 glass, can or bottle per month*/
+1055       if NUT_139=3 then icdt_serv=0.14; /*1 glass, can or bottle per week*/
+1056       if NUT_139=4 then icdt_serv=0.43; /*2-4 glass, can or bottle per week*/
+1057       if NUT_139=5 or NUT_139=6 then icdt_serv=0.9; /*almost daily or daily*/
+1058       if NUT_139=7 then icdt_serv=2.2; /*2-3 glass, can or bottle per day*/
+1059       if NUT_139=8 then icdt_serv=4.5; /*4-5 glass, can or bottle per day*/
+1060       if NUT_139=9 then icdt_serv=6; /*6 or more glass, can or bottle per day*/
+1061       if NUT_139B=0 or NUT_139B=. or NUT_139B=999 then ticdt_serv=icdt_serv;
+1062       if NUT_139B=1 then ticdt_serv=icdt_serv * 0.75;
+1063       if NUT_139B=2 then ticdt_serv=icdt_serv * 0.5;
+1064       if NUT_139B=3 then ticdt_serv=icdt_serv * 0.25;
+1065       if NUT_139B=4 then ticdt_serv=icdt_serv * 0;
+1066
+1067       if NUT_143=0 or NUT_143=. or NUT_143=999 then sgrhnyfd_f= 0;
+1068       if NUT_143=1 or NUT_143=2 then sgrhnyfd_f=0.02;  /*less than once per month*/
+1069       if NUT_143=3 or NUT_143=4 then sgrhnyfd_f=0.08; /*1-2 times per month*/
+1070       if NUT_143=5 or NUT_143=6 then sgrhnyfd_f=0.17; /*1-2 times per week"*/
+1071       if NUT_143=7 then sgrhnyfd_f=0.50; /*3-4 times per week"*/
+1072       if NUT_143=8 or NUT_143=9 then sgrhnyfd_f=0.9; /*almost daily or daily*/
+1073       if NUT_143=10 then sgrhnyfd_f=2.2; /*2 or more times per day*/
+1074       if NUT_143A=0 or NUT_143A=. or NUT_143A=999 then sgrhnyfd_servpt= 0;
+1075       if NUT_143A=1 then sgrhnyfd_servpt=0.5;
+1076       if NUT_143A=2 then sgrhnyfd_servpt=1;
+1077       if NUT_143A=3 then sgrhnyfd_servpt=1.5;
+1078       sgrhnyfd_serv = sgrhnyfd_f * sgrhnyfd_servpt;
+1079
+1080       if NUT_137=0 or NUT_137=. or NUT_137=999 then cff_f=0;
+1081       if NUT_137=1 then cff_f=0.02; /*less than 1 cup per month*/
+1082       if NUT_137=2 then cff_f=0.07; /*1-3 cups per month*/
+1083       if NUT_137=3 then cff_f=0.14; /*1 cup per week*/
+1084       if NUT_137=4 then cff_f=0.43; /*2-4 cups per week*/
+1085       if NUT_137=5 or NUT_137=6 then cff_f=0.9; /*almost daily or daily */
+1086       if NUT_137=7 then cff_f=2.2; /*2-3 cups per day*/
+1087       if NUT_137=8 then cff_f=4.5; /*4-5 cups per week*/
+1088       if NUT_137=9 then cff_f=6; /*6 cups per week*/
+1089
+1090       if NUT_140=0 or NUT_140=. or NUT_140=999 then httea_f=0;
+1091       if NUT_140=1 then httea_f=0.02; /*less than 1 cup per month*/
+1092       if NUT_140=2 then httea_f=0.07; /*1-3 cups per month*/
+1093       if NUT_140=3 then httea_f=0.14; /*1 cup per week*/
+1094       if NUT_140=4 then httea_f=0.43; /*2-4 cups per week*/
+1095       if NUT_140=5 or NUT_140=6 then httea_f=0.9; /*almost daily or daily */
+1096       if NUT_140=7 then httea_f=2.2; /*2-3 cups per day*/
+1097       if NUT_140=8 then httea_f=4.5; /*4-5 cups per week*/
+1098       if NUT_140=9 then httea_f=6; /*6 cups per week*/
+1099
+1100       cfftea_f = cff_f + httea_f;
+1101
+1102       if NUT_141A=0 or NUT_141A=. or NUT_141A=999 then sgrhnycfft_f=0;
+1103       if NUT_141A=1 then sgrhnycfft_f=0.25 * cfftea_f;
+1104       if NUT_141A=2 then sgrhnycfft_f=0.5 * cfftea_f;
+1105       if NUT_141A=3 then sgrhnycfft_f=0.75 * cfftea_f;
+1106       if NUT_141A=4 then sgrhnycfft_f=cfftea_f;
+1107       if NUT_141B=0 or NUT_141B=. or NUT_141B=999 then sgrhnycfft_servpt=0;
+1108       if NUT_141B=1 then sgrhnycfft_servpt=0.5;
+1109       if NUT_141B=2 then sgrhnycfft_servpt=1;
+1110       if NUT_141B=3 then sgrhnycfft_servpt=1.5;
+1111       sgrhnycfft_serv = sgrhnycfft_f * sgrhnycfft_servpt;
+1112
+1113       if NUT_142A=0 or NUT_142A=. or NUT_142A=999 then ndrycrmr_f=0;
+1114       if NUT_142A=1 then ndrycrmr_f= 0.25* cfftea_f;
+1115       if NUT_142A=2 then ndrycrmr_f= 0.5* cfftea_f;
+1116       if NUT_142A=3 then ndrycrmr_f= 0.75* cfftea_f;
+1117       if NUT_142A=4 then ndrycrmr_f= cfftea_f;
+1118       if NUT_142B=0 or NUT_142B=. or NUT_142B=999 then ndrycrmr_servpt=0;
+1119       if NUT_142B=1 then ndrycrmr_servpt=0.5;
+1120       if NUT_142B=2 then ndrycrmr_servpt=1;
+1121       if NUT_142B=3 then ndrycrmr_servpt=1.5;
+1122       ndrycrmr_serv = ndrycrmr_f * ndrycrmr_servpt;
+1123
+1124       if NUT_142D=0 or NUT_142D=. or NUT_142D=999 then crmhlfhlf_f=0;
+1125       if NUT_142D=1 then crmhlfhlf_f= 0.25* cfftea_f;
+1126       if NUT_142D=2 then crmhlfhlf_f= 0.5* cfftea_f;
+1127       if NUT_142D=3 then crmhlfhlf_f= 0.75* cfftea_f;
+1128       if NUT_142D=4 then crmhlfhlf_f= cfftea_f;
+1129       if NUT_142E=0 or NUT_142E=. or NUT_142E=999 then crmhlfhlf_servpt=0;
+1130       if NUT_142E=1 then crmhlfhlf_servpt=0.5;
+1131       if NUT_142E=2 then crmhlfhlf_servpt=1;
+1132       if NUT_142E=3 then crmhlfhlf_servpt=1.5;
+1133       crmhlfhlf_serv = crmhlfhlf_f * crmhlfhlf_servpt;
+1134
+1135
+1136       /*temptcal_serv =  tmrgrn_serv + tbttr_serv + tsrcrm_serv + tcrmch_serv + srp_serv + tthrfrtdrks_serv + tchcltmlk_serv + mlkshks_serv + tsftdrnks_serv
+1137       +sprtsdrnks_serv + nrgydrnks_serv + jmjllybgls_serv + frzygrt_serv + ticcrm_serv + cake_serv + ckbrwn_serv + dghnts_serv + swtmffns_serv + frtcrsp_serv +
+1138       pie_serv + chcltcndy_serv + thrcndy_serv + cffdrnks_serv + ticdt_serv + sgrhnyfd_serv + sgrhnycfft_serv + ndrycrmr_serv + crmhlfhlf_serv + talcohol_serv;*/
+1139       /*if ALCOHOL_G_CCHS<28 then alcohol_g = ALCOHOL_G_CCHS; /*28 g used as threshold for counting alcohol as empty kcal*/
+1140       /*if ALCOHOL_G_CCHS>=28 then alcohol_g = ALCOHOL_G_CCHS-28;*/
+1141       temptcal_kcal =  tmrgrn_serv*37 + tbttr_serv*37 + tsrcrm_serv*62 + tcrmch_serv*51 + srp_serv*53 + tthrfrtdrks_serv*119
+1142       + tchcltmlk_serv*190 + mlkshks_serv*382 + tsftdrnks_serv *140 +sprtsdrnks_serv*90 + nrgydrnks_serv*108
+1143       + jmjllybgls_serv*55 + frzygrt_serv*214 + ticcrm_serv*267 + cake_serv*235 + ckbrwn_serv*130 + dghnts_serv*190
+1144       + swtmffns_serv*320 + frtcrsp_serv*175 + pie_serv*356 + chcltcndy_serv*155 + thrcndy_serv*152 + cffdrnks_serv*200
+1145       + ticdt_serv*90 + sgrhnyfd_serv*16 + sgrhnycfft_serv*16 + ndrycrmr_serv*10 + crmhlfhlf_serv*20 + ALCOHOL_G_CCHS*7;
+1146
+1147       run;
+NOTE: DATA WORK.HEI_CATEGORY
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      3 at 212:26   3 at 317:32   3 at 317:47   3 at 317:62   3 at 317:72   3 at 317:85   3 at 317:102   3 at 317:115   3 at 317:128   1 at 793:32   1 at 795:51   1 at 813:28   1 at 818:47   1 at 818:54   1 at 818:60   1 at 818:76   1 at 834:26   1 at 849:28   1 at 854:48   1 at 888:30   3 at 1100:18   1 at 1103:38   1 at 1104:37   2 at 1111:32   1 at 1115:35   1 at 1116:36   2 at 1122:28   1 at 1125:37   1 at 1126:36   2 at 1133:30   1 at 1141:97   1 at 1141:115   2 at 1142:1   1 at 1142:17   3 at 1142:22   10 at 1142:36   110 at 1142:41
+
+NOTE: There were 12 observations read from the data set WORK.NOMISSING.
+NOTE: The data set WORK.HEI_CATEGORY has 12 observations and 368 variables.
+NOTE: DATA elapsed:
+  wall  0.04 seconds
+  cpu   0.04 seconds
+1148
+1149
+1150       /*individual HEI-C 2010 component calculation*/
+1151       /* remaining servings of legumes in HEI-C 2010 were counted towards the greens and beans and total fruits and vegetables
+1152       components only after allocation to the total protein foods and seafood and plant proteins components*/
+1153       /* note! tprot does not include legume, legume will be added back if tprot does not exceed max serving*/
+1154       /*adjusted serving for total protein with addition of legume*/
+1155       data HEI; set HEI_category; /*n=5147*/
+1156        /*total protein*/
+1157       if gender=1 and tprot_serv< 3 then lgmtprot_serv=tprot_serv+lgm_serv;
+1158       if gender=2 and tprot_serv< 2 then lgmtprot_serv=tprot_serv+lgm_serv;
+1159       if gender=1 and tprot_serv>= 3 then lgmtprot_serv=tprot_serv;
+1160       if gender=2 and tprot_serv>= 2 then lgmtprot_serv=tprot_serv;
+1161
+1162       if GENDER = 1 and lgmtprot_serv >=3 then tprot_pt=5;
+1163       if GENDER = 2 and lgmtprot_serv >=2 then tprot_pt=5;
+1164       if GENDER = 1 and lgmtprot_serv>0 and lgmtprot_serv<3 then tprot_pt = (5/3) * lgmtprot_serv;
+1165       if GENDER = 2 and lgmtprot_serv>0 and lgmtprot_serv<2 then tprot_pt = (5/2) * lgmtprot_serv;
+1166       if lgmtprot_serv=0 then tprot_pt=0;
+1167
+1168       /*sea food and plant based protein*/
+1169       /*Seafood and protein: The standard for max score represents 32% of the meat and alternatives� recommendation in CFG*/
+1170       lgmtsfdplprot_serv=tsfdplprot_serv;
+1171       if gender=1 and tprot_serv<3 and lgmtprot_serv >3 then lgmtsfdplprot_serv=(lgmtprot_serv-3)+tsfdplprot_serv;
+1172       if gender=2 and tprot_serv<2 and lgmtprot_serv >2 then lgmtsfdplprot_serv=(lgmtprot_serv-2)+tsfdplprot_serv;
+1173
+1174       if GENDER=1 and lgmtsfdplprot_serv>=0.96 then tsfdplprot_pt=5;
+1175       if GENDER=1 and lgmtsfdplprot_serv<0.96 then tsfdplprot_pt= (5/0.96)*lgmtsfdplprot_serv;
+1176
+1177       if GENDER=2 and lgmtsfdplprot_serv>=0.64 then tsfdplprot_pt=5;
+1178       if GENDER=2 and lgmtsfdplprot_serv<0.64 then tsfdplprot_pt= (5/0.64)*lgmtsfdplprot_serv;
+1179       if lgmtsfdplprot_serv = 0 then tsfdplprot_pt = 0;
+1180
+1181       /*greens and beans*/
+1182       lgmtgrensbns_serv=tgrensbns_serv;
+1183       if gender=1 and tprot_serv<3 and lgmtprot_serv >3 and lgmtsfdplprot_serv>0.96
+1184       then lgmtgrensbns_serv=(lgmtsfdplprot_serv-0.96)+tgrensbns_serv;
+1185
+1186       if gender=2 and tprot_serv<2 and lgmtprot_serv >2 and lgmtsfdplprot_serv>0.64
+1187       then lgmtgrensbns_serv=(lgmtsfdplprot_serv-0.64)+tgrensbns_serv;
+1188
+1189       if GENDER=1 and p_age<51 and lgmtgrensbns_serv>=(8*0.105) then tgrensbns_pt=5;
+1190       if GENDER=2 and p_age<51 and lgmtgrensbns_serv>=(7*0.105) then tgrensbns_pt=5;
+1191       if GENDER=1 and p_age>=51 and lgmtgrensbns_serv>=(7*0.105) then tgrensbns_pt=5;
+1192       if GENDER=2 and p_age>=51 and lgmtgrensbns_serv>=(7*0.105) then tgrensbns_pt=5;
+1193
+1194       if GENDER=1 and p_age<51 and lgmtgrensbns_serv<(8*0.105) then tgrensbns_pt=(5/(8*0.105)) *lgmtgrensbns_serv ;
+1195       if GENDER=2 and p_age<51 and lgmtgrensbns_serv<(7*0.105) then tgrensbns_pt=(5/(7*0.105)) * lgmtgrensbns_serv;
+1196       if GENDER=1 and p_age>= 51 and lgmtgrensbns_serv<(7*0.105) then tgrensbns_pt=(5/(7*0.105)) * lgmtgrensbns_serv;
+1197       if GENDER=2 and p_age>= 51 and lgmtgrensbns_serv<(7*0.105) then tgrensbns_pt=(5/(7*0.105)) * lgmtgrensbns_serv;
+1198       if lgmtgrensbns_serv=0 then tgrensbns_pt=0;
+1199
+1200
+1201       /*Fruit and Vegetables*/
+1202       lgmtfrtvgtbls_serv=tfrtvgtbls_serv;
+1203       if gender=1 and tprot_serv<3 and lgmtprot_serv >3 and lgmtsfdplprot_serv>0.96
+1204       then lgmtfrtvgtbls_serv=(lgmtsfdplprot_serv-0.96)+tfrtvgtbls_serv;
+1205
+1206       if gender=2 and tprot_serv<2 and lgmtprot_serv >2 and lgmtsfdplprot_serv>0.64
+1207       then lgmtfrtvgtbls_serv=(lgmtsfdplprot_serv-0.64)+tfrtvgtbls_serv;
+1208
+1209       if GENDER =1 and p_age <51 and lgmtfrtvgtbls_serv >=8 then tfrtvgtbls_pt = 10;
+1210       if GENDER =1 and p_age >=51 and lgmtfrtvgtbls_serv >=7 then tfrtvgtbls_pt = 10;
+1211       if GENDER =2 and lgmtfrtvgtbls_serv >=7 then tfrtvgtbls_pt = 10;
+1212
+1213       if GENDER =1 and p_age <51 and lgmtfrtvgtbls_serv <8 then tfrtvgtbls_pt = (10/8)*lgmtfrtvgtbls_serv;
+1214       if GENDER =1 and p_age >=51 and lgmtfrtvgtbls_serv <7 then tfrtvgtbls_pt = (10/7)*lgmtfrtvgtbls_serv;
+1215       if GENDER =2 and lgmtfrtvgtbls_serv <7 then tfrtvgtbls_pt = (10/7)*lgmtfrtvgtbls_serv;
+1216       if lgmtfrtvgtbls_serv = 0 then tfrtvgtbls_pt=0;
+1217
+1218       /*Whole Fruit*/
+1219       /*: 21% of the sum of the maximum score criteria for total fruit and total vegetable components in HEI-2010*/
+1220       if GENDER =1 and p_age <51 and twfrt_serv>= (8*0.21) then twfrt_pt=5;
+1221       if GENDER =2 and p_age <51 and twfrt_serv>= (7*0.21) then twfrt_pt=5;
+1222       if p_age >=51 and twfrt_serv>= (7*0.21) then twfrt_pt=5;
+1223
+1224       if GENDER=1 and p_age < 51 and twfrt_serv>0 and twfrt_serv< (8*0.21) then twfrt_pt= (5/(8*0.21))*twfrt_serv;
+1225       if GENDER=2 and p_age < 51 and twfrt_serv>0 and twfrt_serv< (7*0.21) then twfrt_pt= (5/(7*0.21))*twfrt_serv;
+1226       if p_age >= 51 and  twfrt_serv< (7*0.21) then twfrt_pt= (5/(7*0.21))*twfrt_serv;
+1227       if twfrt_serv=0 then twfrt_pt=0;
+1228
+1229       /*Whole grain*/
+1230       /*: 50% of recommendation for grain product*/
+1231       if GENDER=1 and p_age<51 and twlgrn_serv>=4 then twlgrn_pt=10;
+1232       if GENDER=2 and p_age<51 and twlgrn_serv>=3 then twlgrn_pt=10;
+1233       if GENDER=1 and p_age>=51 and twlgrn_serv>=3.5 then twlgrn_pt=10;
+1234       if GENDER=2 and p_age>=51 and twlgrn_serv>=3 then twlgrn_pt=10;
+1235
+1236       if GENDER=1 and p_age<51 and twlgrn_serv<4 then twlgrn_pt= (10/4) * twlgrn_serv;
+1237       if GENDER=2 and p_age<51 and twlgrn_serv<3 then twlgrn_pt= (10/3) * twlgrn_serv;
+1238       if GENDER=1 and p_age>=51 and twlgrn_serv<3.5 then twlgrn_pt= (10/3.5) * twlgrn_serv;
+1239       if GENDER=2 and p_age>=51 and twlgrn_serv<3 then twlgrn_pt= (10/3) * twlgrn_serv;
+1240       if twlgrn_serv<=0 then twlgrn_pt=0;
+1241
+1242       /*dairy*/
+1243       /*: Serving recommendations from the milk and alternatives in CFG 2007 were used as the cut-off
+1244       for maximum scores for the dairy components of the HEI-C 2010*/
+1245       if p_age<51 and tdry_serv >=2 then tdry_pt=10;
+1246       if p_age>=51 and tdry_serv >=3 then tdry_pt=10;
+1247
+1248       if p_age<51 and tdry_serv<2 then tdry_pt=10/2 * tdry_serv;
+1249       if p_age>= 51 and tdry_serv<3 then tdry_pt=10/3 * tdry_serv;
+1250       if tdry_serv=0 then tdry_pt=0;
+1251
+1252       /*Fatty Acid*/
+1253       fatty_acid= (TOTAL_MONOUNSATURATED_FATTY_ACI +TOTAL_POLYUNSATURATED_FATTY_ACI)/TOTAL_SATURATED_FATTY_ACIDS_G_C;
+1254       if TOTAL_SATURATED_FATTY_ACIDS_G_C=0 then fatty_acid=TOTAL_MONOUNSATURATED_FATTY_ACI + TOTAL_POLYUNSATURATED_FATTY_ACI;
+1255       if fatty_acid >= 2.5 then fatty_acid_pt=10;
+1256       if fatty_acid <= 1.2 then fatty_acid_pt=0;
+1257       if fatty_acid>1.2 and fatty_acid<2.5 then fatty_acid_pt= (10/(2.5-1.2) * fatty_acid) - ((10/1.3)*1.2);
+1258
+1259       /*Refined Grain*/
+1260       trfngrn_serv = (CSSE_TOTAL_GRAIN - CSSE_WGRAIN);
+1261       /*if CSSE_TOTAL_GRAIN=0 then trfngrn_serv=0;
+1262       if CSSE_WGRAIN=0 then trfngrn_serv=CSSE_TOTAL_GRAIN;*/
+1263       refined_prop = (trfngrn_serv)/(CSSE_TOTAL_GRAIN);
+1264       if CSSE_TOTAL_GRAIN=0 then refined_prop=0;
+1265
+1266       if (refined_prop) >0.5 then trfngrn_pt=0;
+1267       if (refined_prop) <=0.5 and refined_prop>0 then trfngrn_pt=10;
+1268       if refined_prop=0 then trfngrn_pt=0;
+1269
+1270       /*Sodium*/
+1271
+1272       if p_age<51 and SODIUM_MG_CCHS <=1500 then sodium_pt=10;
+1273       if p_age>=51 and p_age<=70 and SODIUM_MG_CCHS <=1300 then sodium_pt=10;
+1274       if p_age >70 and SODIUM_MG_CCHS <=1200 then sodium_pt=10;
+1275
+1276       if p_age<51 and SODIUM_MG_CCHS>1500 and SODIUM_MG_CCHS<=2300 then sodium_pt=(-0.0025*SODIUM_MG_CCHS)+13.75;
+1277       if p_age>=51 and p_age<=71 and SODIUM_MG_CCHS>1300 and SODIUM_MG_CCHS<=2300 then sodium_pt=(-0.002*SODIUM_MG_CCHS)+12.6;
+1278       if p_age>71 and SODIUM_MG_CCHS>1200 and SODIUM_MG_CCHS<=2300 then sodium_pt=((-2/1100)*SODIUM_MG_CCHS)+(10-((-2/1100)*1200));
+1279
+1280       if SODIUM_MG_CCHS>2300 and SODIUM_MG_CCHS <4600 then sodium_pt = (-8/2300 * SODIUM_MG_CCHS) + 16;
+1281       if SODIUM_MG_CCHS>=4600 then sodium_pt=0;
+1282
+1283       /*Empty Calorie*/
+1284       Empty_calories = temptcal_kcal/ENERGY_KCAL_CCHS;
+1285       if ENERGY_KCAL_CCHS=0 then Empty_calories=temptcal_kcal;
+1286       if Empty_calories<=0.19 then temptcal_pt=20;
+1287       if Empty_calories>=0.5 then temptcal_pt=0;
+1288       if Empty_calories>0.19 and Empty_calories<0.5 then temptcal_pt= (20/(0.19-0.5) * Empty_calories) - (20/(0.19-0.5)*0.5);
+1289
+1290       HEI_C_SCORE = tfrtvgtbls_pt + twfrt_pt + tgrensbns_pt + twlgrn_pt + tdry_pt + tprot_pt + tsfdplprot_pt + fatty_acid_pt +
+1291       trfngrn_pt + sodium_pt + temptcal_pt;
+1292
+1293       Adequacy_sub_score= tfrtvgtbls_pt + twfrt_pt + tgrensbns_pt + twlgrn_pt + tdry_pt + tprot_pt + tsfdplprot_pt + fatty_acid_pt;
+1294       Moderation_sub_score= trfngrn_pt + sodium_pt + temptcal_pt;
+1295       run;
+NOTE: DATA WORK.HEI
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      2 at 1187:49   1 at 1195:90   2 at 1197:92   7 at 1284:31   3 at 1290:40   3 at 1290:55   3 at 1290:67   3 at 1290:77   3 at 1290:88   3 at 1290:104   9 at 1290:120   3 at 1293:46   3 at 1293:61   3 at 1293:73   3 at 1293:83   3 at 1293:94   3 at 1293:110
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      3 at 1194:47   3 at 1195:47   3 at 1196:49   3 at 1197:49   7 at 1286:18   7 at 1288:42
+
+NOTE: There were 12 observations read from the data set WORK.HEI_CATEGORY.
+NOTE: The data set WORK.HEI has 12 observations and 390 variables.
+NOTE: DATA elapsed:
+  wall  0.03 seconds
+  cpu   0.03 seconds
